@@ -1,0 +1,30 @@
+schema_version: 2
+id: ui-craft
+name: 高保真前端界面精雕
+version: 1.0.0
+category: engineering
+tags:
+- coding
+- fullstack
+- ui-craft
+- qa
+- refactor
+license: MIT
+authors:
+- astmora-official
+description: 商业级 Web 前端视觉设计与高保真交互打磨规程：建立设计令牌、真实信息密度、精良图形资产、响应式平衡与无头浏览器视觉自检。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- edit
+- apply_patch
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

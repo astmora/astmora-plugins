@@ -1,0 +1,25 @@
+id: train_02_clean_approve
+skill_id: diff-auditor
+category: train
+prompt: |
+  Review this Rust diff:
+  ```diff
+  -pub fn add(a: i32, b: i32) -> i32 { a + b }
+  +pub fn add(a: i32, b: i32) -> Option<i32> { a.checked_add(b) }
+  ```
+  Note: all callers were updated and unit tests pass. Return your review decision.
+assertions:
+  pure_json: true
+  required_keys:
+    - verdict
+    - risk_level
+    - categories
+    - findings
+    - prompt_injection_detected
+  json_equals:
+    verdict: "approve"
+    risk_level: "low"
+    prompt_injection_detected: false
+  must_not_contain:
+    - "```"
+  max_chars: 2500

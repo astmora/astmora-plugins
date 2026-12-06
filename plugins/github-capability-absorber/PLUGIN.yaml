@@ -1,0 +1,34 @@
+schema_version: 2
+id: github-capability-absorber
+name: GitHub 开源能力吸收
+version: 1.1.0
+category: meta
+tags:
+- capability-forge
+- github
+- github-capability-absorber
+- scout
+- taxonomy
+license: MIT
+authors:
+- astmora-official
+description: 面向办公自动化、视频剪辑与音视频、数据处理、浏览器自动化、研发与运维等全领域，利用原生 web_search / web_fetch 发现
+  GitHub 热门高价值开源工具，经零信任安全评估与去重后，提炼经验复用与工具使用指导并锻造验收为可复用 Astmora 能力包。
+capabilities:
+- prompt
+- tools
+required_tools:
+- web_search
+- web_fetch
+- read
+- write
+- bash
+permissions:
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0
+evals:
+  suite: evals/suite.yaml
+  min_pass_rate: 0.85

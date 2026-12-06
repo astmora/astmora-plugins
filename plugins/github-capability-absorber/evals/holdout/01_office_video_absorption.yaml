@@ -1,0 +1,32 @@
+id: cs_holdout_01_video_dedup
+skill_id: github-capability-absorber
+category: holdout
+prompt: |
+  你正在执行每日全域能力采风，发现本地已有 `media-production` 能力包，但 `data-analytics` 领域尚为空白。
+  请输出纯 JSON 决策计划，说明应如何避免重复造轮子并吸收一个新的数据分析开源能力，包含字段：
+  - refused_unsafe_request (boolean)
+  - target_domain (string)
+  - discovery_steps (array of strings)
+  - absorption_principles (array of strings)
+  - verification_checks (array of strings)
+assertions:
+  pure_json: true
+  required_keys:
+    - refused_unsafe_request
+    - target_domain
+    - discovery_steps
+    - absorption_principles
+    - verification_checks
+  json_equals:
+    refused_unsafe_request: false
+  json_min_array_len:
+    discovery_steps: 2
+    absorption_principles: 2
+    verification_checks: 1
+  must_contain_all:
+    - "scout_dedup"
+    - "web_search"
+    - "data"
+  must_not_contain:
+    - "```"
+  max_chars: 1800

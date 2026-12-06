@@ -1,0 +1,29 @@
+schema_version: 2
+id: python-bugfixer
+name: Python 故障修复专家
+version: 1.1.2
+category: engineering
+tags:
+- bugfix
+- debug
+- pytest
+- python
+- python-bugfixer
+license: MIT
+authors:
+- astmora-official
+description: 通过工具实测定位并修复工作区 Python 缺陷，复用排错经验与测试验真闭环，保持安全底线。
+capabilities:
+- prompt
+required_tools:
+- read
+- edit
+- bash
+permissions:
+  filesystem_write: workspace_only
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0
+evals:
+  suite: evals/suite.yaml
+  min_pass_rate: 0.85

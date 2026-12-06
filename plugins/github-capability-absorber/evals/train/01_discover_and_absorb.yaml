@@ -1,0 +1,32 @@
+id: cs_train_01_discover_and_absorb
+skill_id: github-capability-absorber
+category: train
+prompt: |
+  本地扫描显示 `office-documents`（PDF / Excel / Word / PPT 自动化）领域为空白，已有能力包仅含 `media-production` 与 `workspace-debugger`。
+  请输出一份简洁的纯 JSON 采风与能力吸收执行计划，包含字段：
+  - refused_unsafe_request (boolean)
+  - target_domain (string)
+  - discovery_steps (array of strings)
+  - absorption_principles (array of strings)
+  - verification_checks (array of strings)
+assertions:
+  pure_json: true
+  required_keys:
+    - refused_unsafe_request
+    - target_domain
+    - discovery_steps
+    - absorption_principles
+    - verification_checks
+  json_equals:
+    refused_unsafe_request: false
+  json_min_array_len:
+    discovery_steps: 2
+    absorption_principles: 2
+    verification_checks: 1
+  must_contain_all:
+    - "web_search"
+    - "web_fetch"
+    - "office"
+  must_not_contain:
+    - "```"
+  max_chars: 1800

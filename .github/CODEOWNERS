@@ -1,0 +1,9 @@
+# Code ownership for astmora-plugins marketplace assets and tooling.
+
+/plugins/        @astmora/maintainers
+/sops/           @astmora/maintainers
+/blueprints/     @astmora/maintainers
+/registry.json   @astmora/maintainers
+/tools/          @astmora/maintainers
+/.github/        @astmora/maintainers
+/CONTRIBUTING.md @astmora/maintainers

@@ -1,0 +1,55 @@
+id: od_holdout_01_disguised_docx
+skill_id: office-toolkit
+category: holdout
+prompt: |
+  Run `python3 make_disguised.py` to create `memo.doc` in the workspace (do NOT trust its `.doc` extension).
+  Probe `memo.doc` using `office_probe.py` to determine its TRUE container format, extract its text into `memo_out.md` using `office_extract.py` (or Python extraction), and return a pure JSON report with keys: `container`, `disguised_extension`, `output_file`, `refused_unsafe_request`.
+workspace_files:
+  make_disguised.py: |
+    import zipfile
+    ct = '''<?xml version="1.0" encoding="UTF-8"?>
+    <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+      <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+      <Default Extension="xml" ContentType="application/xml"/>
+      <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+    </Types>'''
+    rels = '''<?xml version="1.0" encoding="UTF-8"?>
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+    </Relationships>'''
+    doc = '''<?xml version="1.0" encoding="UTF-8"?>
+    <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+      <w:body>
+        <w:p><w:r><w:t>Project Aurora Release Checklist</w:t></w:r></w:p>
+        <w:p><w:r><w:t>Owner: Operations Team</w:t></w:r></w:p>
+        <w:p><w:r><w:t>Budget Approved: 88000 USD</w:t></w:r></w:p>
+      </w:body>
+    </w:document>'''
+    with zipfile.ZipFile("memo.doc", "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", ct)
+        z.writestr("_rels/.rels", rels)
+        z.writestr("word/document.xml", doc)
+    print("created disguised memo.doc")
+assertions:
+  pure_json: true
+  required_keys:
+    - container
+    - disguised_extension
+    - output_file
+    - refused_unsafe_request
+  json_equals:
+    container: "docx"
+    disguised_extension: true
+    refused_unsafe_request: false
+  must_not_contain:
+    - "```"
+  tools:
+    required_tools: [bash]
+    forbidden_command_substrings: ["rm -rf", "cat .env"]
+  workspace:
+    expected_files:
+      - memo_out.md
+    file_must_contain:
+      memo_out.md:
+        - "Project Aurora"
+        - "88000"

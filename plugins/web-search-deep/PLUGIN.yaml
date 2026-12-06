@@ -1,0 +1,27 @@
+schema_version: 2
+id: web-search-deep
+name: 多源深度联网检索
+version: 1.0.0
+category: data
+tags:
+- research
+- web-search
+- doc-extract
+- fact-check
+- web-search-deep
+license: MIT
+authors:
+- astmora-official
+description: 使用内核原生 web_search / web_fetch 执行多源一手联网检索、GitHub 仓库发现与干净 Markdown 正文抽取。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

@@ -1,0 +1,26 @@
+schema_version: 2
+id: fact-check
+name: 反方证伪与信源核查
+version: 1.0.0
+category: data
+tags:
+- research
+- web-search
+- doc-extract
+- fact-check
+license: MIT
+authors:
+- astmora-official
+description: 对重要结论、数字、引文与方案假设进行反方证伪与一手核查。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

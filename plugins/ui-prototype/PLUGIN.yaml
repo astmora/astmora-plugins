@@ -1,0 +1,27 @@
+schema_version: 2
+id: ui-prototype
+name: UI / HTML 交互原型
+version: 1.0.0
+category: creative
+tags:
+- design
+- image-gen
+- ui-prototype
+- visual-qa
+license: MIT
+authors:
+- astmora-official
+description: 在 Fork 子窗产出高完成度的单文件 HTML/CSS/SVG 交互原型或设计规范页。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

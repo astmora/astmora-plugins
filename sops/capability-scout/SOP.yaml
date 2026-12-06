@@ -1,0 +1,22 @@
+schema_version: 2
+id: capability-scout
+name: 全域联网采风与能力吸收包
+version: 1.1.0
+category: meta
+tags:
+- scout
+- github
+- capability-forge
+- taxonomy
+license: MIT
+authors:
+- astmora-official
+description: 面向办公自动化、视频剪辑与音视频、数据处理、浏览器自动化、研发与运维等全领域，利用原生 web_search / web_fetch 发现
+  GitHub 热门高价值开源工具，经零信任安全评估与去重后，提炼经验复用与工具使用指导并锻造验收为可复用 Astmora 能力包。
+main_plugins:
+- github-capability-absorber
+fork_plugins: []
+requires_plugins:
+- github-capability-absorber
+compatibility:
+  min_core_version: 0.1.0

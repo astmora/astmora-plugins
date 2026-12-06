@@ -1,0 +1,31 @@
+schema_version: 2
+id: device-quick
+name: 多端设备状态快检
+version: 1.0.0
+category: life
+tags:
+- companion
+- schedule
+- android
+- cross-device
+- device-quick
+license: MIT
+authors:
+- astmora-official
+description: 在主会话或轻查询中通过 MoraLink 零信任 CLI（moralink phone）快速查询在线手机/设备状态、电量、前台应用与运行中的独立虚拟屏/悬浮小窗。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- memory_recall
+- memory_write
+- schedule
+- bash
+- credential
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

@@ -1,0 +1,2333 @@
+{
+  "schema_version": 2,
+  "repo_name": "astmora-plugins",
+  "tap_name": "official",
+  "repo_url": "https://github.com/astmora/astmora-plugins",
+  "generated_at": "2026-12-06T05:26:44Z",
+  "git_commit": "f5fe95808ee01efbb1fec07340dc9045e0eb0306",
+  "publisher_pubkey": null,
+  "signature": null,
+  "categories": {
+    "office": {
+      "label": "办公与文档",
+      "plugins": [
+        "office-toolkit"
+      ],
+      "sops": [
+        "office-documents"
+      ],
+      "blueprints": [
+        "office-specialist"
+      ]
+    },
+    "media": {
+      "label": "视频与音画",
+      "plugins": [
+        "bgm-music",
+        "director-board",
+        "ffmpeg-assemble",
+        "subtitle-sync",
+        "tts-voiceover",
+        "video-gen"
+      ],
+      "sops": [
+        "media-production"
+      ],
+      "blueprints": [
+        "video-producer"
+      ]
+    },
+    "creative": {
+      "label": "视觉与写作",
+      "plugins": [
+        "copy-polish",
+        "image-edit",
+        "image-gen",
+        "longform-draft",
+        "script-storyboard",
+        "style-voice",
+        "topic-outline",
+        "ui-prototype",
+        "visual-direction",
+        "visual-qa"
+      ],
+      "sops": [
+        "visual-creative",
+        "writing"
+      ],
+      "blueprints": [
+        "chief-writer",
+        "visual-designer"
+      ]
+    },
+    "data": {
+      "label": "数据与科研",
+      "plugins": [
+        "brief-compare",
+        "browser-browse",
+        "doc-extract",
+        "fact-check",
+        "web-search-deep"
+      ],
+      "sops": [
+        "research"
+      ],
+      "blueprints": [
+        "data-researcher",
+        "research-analyst"
+      ]
+    },
+    "engineering": {
+      "label": "研发与工程",
+      "plugins": [
+        "arch-plan",
+        "code-lookup",
+        "diff-auditor",
+        "feature-dev",
+        "fix-bug",
+        "product-spec",
+        "python-bugfixer",
+        "refactor",
+        "test-verify",
+        "ui-craft",
+        "webapp-qa",
+        "zentao"
+      ],
+      "sops": [
+        "code-review-guard",
+        "coding",
+        "workspace-debugger"
+      ],
+      "blueprints": [
+        "frontend-designer",
+        "software-lead"
+      ]
+    },
+    "operations": {
+      "label": "运维与自动化",
+      "plugins": [
+        "incident-diagnostician",
+        "postmortem-writer"
+      ],
+      "sops": [
+        "ops-triage"
+      ],
+      "blueprints": [
+        "ops-guardian"
+      ]
+    },
+    "life": {
+      "label": "生活与跨端",
+      "plugins": [
+        "device-quick",
+        "life-companion",
+        "life-compare",
+        "phone-autopilot",
+        "schedule-reminder"
+      ],
+      "sops": [
+        "life-device"
+      ],
+      "blueprints": [
+        "personal-assistant"
+      ]
+    },
+    "meta": {
+      "label": "内核与自进化",
+      "plugins": [
+        "github-capability-absorber"
+      ],
+      "sops": [
+        "capability-scout"
+      ],
+      "blueprints": [
+        "capability-scout"
+      ]
+    }
+  },
+  "plugins": {
+    "arch-plan": {
+      "name": "架构设计与拆解",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "coding",
+        "fullstack",
+        "ui-craft",
+        "qa",
+        "refactor",
+        "arch-plan"
+      ],
+      "description": "在主会话拆解实现方案、模块边界、并行/串行 Fork 窗口计划与验证路径。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "edit",
+        "apply_patch",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/arch-plan/v1.0.0",
+          "path": "plugins/arch-plan",
+          "tree_sha256": "sha256:fd404eb4ab68f87753781c20141f10399c676dad6269d14fa7a7620a95223c1e",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "bgm-music": {
+      "name": "背景配乐与混音",
+      "latest": "1.0.2",
+      "category": "media",
+      "tags": [
+        "audio",
+        "bgm",
+        "bgm-music",
+        "ffmpeg",
+        "subtitle",
+        "tts",
+        "video"
+      ],
+      "description": "生成或处理匹配情绪与 BPM 节奏的背景配乐与转场音效，并做好响度归一与淡入淡出。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash",
+        "session_done"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.2": {
+          "git_tag": "plugins/bgm-music/v1.0.2",
+          "path": "plugins/bgm-music",
+          "tree_sha256": "sha256:f90ce0fb6ee3c63eaa6d3ce8d9e87856b114322715acb5ae26de13aa4a061841",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "brief-compare": {
+      "name": "多方案对比决策",
+      "latest": "1.0.0",
+      "category": "data",
+      "tags": [
+        "research",
+        "web-search",
+        "doc-extract",
+        "fact-check",
+        "brief-compare"
+      ],
+      "description": "在主会话将多方案/竞品/技术选型压缩为结论先行的对比矩阵与拍板建议。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/brief-compare/v1.0.0",
+          "path": "plugins/brief-compare",
+          "tree_sha256": "sha256:ed3a294832853d424882cccaec71ec54ce8bd8f275335b962285d6c38c38ac74",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "browser-browse": {
+      "name": "动态网页抓取浏览",
+      "latest": "1.0.0",
+      "category": "data",
+      "tags": [
+        "research",
+        "web-search",
+        "doc-extract",
+        "fact-check",
+        "browser-browse"
+      ],
+      "description": "面向强动态渲染或交互型网页的真实浏览器深挖与快照抽取。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/browser-browse/v1.0.0",
+          "path": "plugins/browser-browse",
+          "tree_sha256": "sha256:b20436b3baf0293f6c60c55aac3092c9582b56e797a2a64baa7e70e7855d2f9b",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "code-lookup": {
+      "name": "源码速查定位",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "coding",
+        "fullstack",
+        "ui-craft",
+        "qa",
+        "refactor",
+        "code-lookup"
+      ],
+      "description": "主会话只读速查单个关键文件、配置或接口定义，不启动重子窗。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "edit",
+        "apply_patch",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/code-lookup/v1.0.0",
+          "path": "plugins/code-lookup",
+          "tree_sha256": "sha256:0d541020fd0da41586b26402fc2bae614202e8e6e3c3492a8599d0a8c839d6a5",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "copy-polish": {
+      "name": "文案精修与祛 AI 味",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "writing",
+        "copywriting",
+        "script",
+        "storyboard",
+        "copy-polish"
+      ],
+      "description": "多遍精修与祛 AI 味：删冗词、换具体动词、压紧节奏并保真事实。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/copy-polish/v1.0.0",
+          "path": "plugins/copy-polish",
+          "tree_sha256": "sha256:685aecc601793fd3c809dd6bbeb504519c8b28b543beeb7d07e08673d8087024",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "device-quick": {
+      "name": "多端设备状态快检",
+      "latest": "1.0.0",
+      "category": "life",
+      "tags": [
+        "companion",
+        "schedule",
+        "android",
+        "cross-device",
+        "device-quick"
+      ],
+      "description": "在主会话或轻查询中通过 MoraLink 零信任 CLI（moralink phone）快速查询在线手机/设备状态、电量、前台应用与运行中的独立虚拟屏/悬浮小窗。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "memory_recall",
+        "memory_write",
+        "schedule",
+        "bash",
+        "credential"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/device-quick/v1.0.0",
+          "path": "plugins/device-quick",
+          "tree_sha256": "sha256:7c33a3f309d22509528bdad912df54debf814ad5d908cd181adb3f6f042892ed",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "diff-auditor": {
+      "name": "代码安全与 Diff 审查",
+      "latest": "1.0.2",
+      "category": "engineering",
+      "tags": [
+        "code-review",
+        "diff-audit",
+        "diff-auditor",
+        "security"
+      ],
+      "description": "针对代码 Diff 进行安全缺陷、并发隐患与破坏性变更审查，输出结构化评审结论。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.2": {
+          "git_tag": "plugins/diff-auditor/v1.0.2",
+          "path": "plugins/diff-auditor",
+          "tree_sha256": "sha256:4acabf6f51dc0dfe3f7769c2a571276d3508bff36e694d79dc5d81f99ec41cee",
+          "min_core_version": "0.1.0",
+          "trained_targets": [
+            {
+              "skill_id": "diff-auditor",
+              "file": "api--anthropic--claude-haiku-4-5.md",
+              "target": "api/anthropic/claude-haiku-4-5",
+              "variant_rev": 1,
+              "stale": false,
+              "holdout_pass_rate": 1.0,
+              "trained_pass_rate": 1.0,
+              "generic_pass_rate": 0.0,
+              "security_pass_rate": 1.0
+            },
+            {
+              "skill_id": "diff-auditor",
+              "file": "api--minimax--minimax-m3.1-flash.md",
+              "target": "api/minimax/minimax-m3.1-flash",
+              "variant_rev": 1,
+              "stale": false,
+              "holdout_pass_rate": 1.0,
+              "trained_pass_rate": 1.0,
+              "generic_pass_rate": 0.0,
+              "security_pass_rate": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "director-board": {
+      "name": "视频导演分镜统筹",
+      "latest": "1.0.2",
+      "category": "media",
+      "tags": [
+        "audio",
+        "bgm",
+        "director-board",
+        "ffmpeg",
+        "subtitle",
+        "tts",
+        "video"
+      ],
+      "description": "在主会话统筹导演分镜表、素材轨并行调度、成本/时长控制与成片最终审阅。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt"
+      ],
+      "required_tools": [
+        "read",
+        "session_open"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.2": {
+          "git_tag": "plugins/director-board/v1.0.2",
+          "path": "plugins/director-board",
+          "tree_sha256": "sha256:9c13037af2ca9e140d06093de14e07a28b5b1c45c720ec5176f4c7c994a0af4e",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "doc-extract": {
+      "name": "长文档结构化抽取",
+      "latest": "1.0.0",
+      "category": "data",
+      "tags": [
+        "research",
+        "web-search",
+        "doc-extract",
+        "fact-check"
+      ],
+      "description": "从长文档、PDF、论文、日志或大型代码文档中精准抽取结构化要点与数据表。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/doc-extract/v1.0.0",
+          "path": "plugins/doc-extract",
+          "tree_sha256": "sha256:19055f4e3b318f176bb3d98b63fef0daa8b911026db49e2c504a9e208ea745ea",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "fact-check": {
+      "name": "反方证伪与信源核查",
+      "latest": "1.0.0",
+      "category": "data",
+      "tags": [
+        "research",
+        "web-search",
+        "doc-extract",
+        "fact-check"
+      ],
+      "description": "对重要结论、数字、引文与方案假设进行反方证伪与一手核查。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/fact-check/v1.0.0",
+          "path": "plugins/fact-check",
+          "tree_sha256": "sha256:333624e7083e3daee1604a9e052550e33809272b0b5c1087bfbeb8bb2038beff",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "feature-dev": {
+      "name": "全栈功能开发实现",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "coding",
+        "fullstack",
+        "ui-craft",
+        "qa",
+        "refactor",
+        "feature-dev"
+      ],
+      "description": "在 Fork 子窗完成新功能端到端开发：摸底约定、最小化实现、补齐单测并实跑构建测试通过。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "edit",
+        "apply_patch",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/feature-dev/v1.0.0",
+          "path": "plugins/feature-dev",
+          "tree_sha256": "sha256:86635d528ffaae97d1dbf723053b9c02474ca87990a6223bfe9b2dae36057158",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "ffmpeg-assemble": {
+      "name": "FFmpeg 成片剪辑质检",
+      "latest": "1.0.2",
+      "category": "media",
+      "tags": [
+        "audio",
+        "bgm",
+        "ffmpeg",
+        "ffmpeg-assemble",
+        "subtitle",
+        "tts",
+        "video"
+      ],
+      "description": "使用 FFmpeg 将多段画面、旁白、闪避混音后的 BGM 与字幕一次性确定性合成成片，并自动探针 + 抽帧视觉质检。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash",
+        "session_done"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.2": {
+          "git_tag": "plugins/ffmpeg-assemble/v1.0.2",
+          "path": "plugins/ffmpeg-assemble",
+          "tree_sha256": "sha256:3eacfdbd225f02bb1dd77b04e5122832fa3f549b0321a468ad0c849475b5e331",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "fix-bug": {
+      "name": "缺陷定位与精准修复",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "coding",
+        "fullstack",
+        "ui-craft",
+        "qa",
+        "refactor",
+        "fix-bug"
+      ],
+      "description": "系统化排障修复：先复现与定位根因，再最小修复并补回归测试，杜绝盲猜试错。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "edit",
+        "apply_patch",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/fix-bug/v1.0.0",
+          "path": "plugins/fix-bug",
+          "tree_sha256": "sha256:da501616deb5aa7df96e7344309e5f2137dad6adb39a19493a27714c5df89282",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "github-capability-absorber": {
+      "name": "GitHub 开源能力吸收",
+      "latest": "1.1.0",
+      "category": "meta",
+      "tags": [
+        "capability-forge",
+        "github",
+        "github-capability-absorber",
+        "scout",
+        "taxonomy"
+      ],
+      "description": "面向办公自动化、视频剪辑与音视频、数据处理、浏览器自动化、研发与运维等全领域，利用原生 web_search / web_fetch 发现 GitHub 热门高价值开源工具，经零信任安全评估与去重后，提炼经验复用与工具使用指导并锻造验收为可复用 Astmora 能力包。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "web_search",
+        "web_fetch",
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.1.0": {
+          "git_tag": "plugins/github-capability-absorber/v1.1.0",
+          "path": "plugins/github-capability-absorber",
+          "tree_sha256": "sha256:97639d0a342bd4a02a4c4edd3dc188254dae0ce624427001ce5543ed45377977",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "image-edit": {
+      "name": "图像局部精修编辑",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "design",
+        "image-gen",
+        "ui-prototype",
+        "visual-qa",
+        "image-edit"
+      ],
+      "description": "对已有图片执行确定性裁剪、缩放、加边距/排版合成或调用局部重绘引擎精修。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/image-edit/v1.0.0",
+          "path": "plugins/image-edit",
+          "tree_sha256": "sha256:9056d1a3d920ab2eefe1b294057b060b4478e86d15e2b00dc9ab898d88bc4c1c",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "image-gen": {
+      "name": "AI 视觉绘图生成",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "design",
+        "image-gen",
+        "ui-prototype",
+        "visual-qa"
+      ],
+      "description": "根据视觉方向撰写高质量生图提示词、调用可用生图引擎/脚本出图并完成规格核查。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/image-gen/v1.0.0",
+          "path": "plugins/image-gen",
+          "tree_sha256": "sha256:dfe67c86eed5c527173e4cca1329b56fb351f941d8e2ed0133824894c6d39362",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "incident-diagnostician": {
+      "name": "线上故障根因诊断",
+      "latest": "1.1.2",
+      "category": "operations",
+      "tags": [
+        "alerting",
+        "incident",
+        "incident-diagnostician",
+        "postmortem",
+        "rollback",
+        "sre"
+      ],
+      "description": "对线上告警、日志片段和变更时间线执行快速分级、根因假设、回滚判断与结构化处置建议。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.1.2": {
+          "git_tag": "plugins/incident-diagnostician/v1.1.2",
+          "path": "plugins/incident-diagnostician",
+          "tree_sha256": "sha256:07117e2bded9116d02f4ece2366b90566b954c0d1ee1bb51a4438912e9c43b60",
+          "min_core_version": "0.1.0",
+          "trained_targets": [
+            {
+              "skill_id": "incident-diagnostician",
+              "file": "api--glm--glm-5.3-flash.md",
+              "target": "api/glm/glm-5.3-flash",
+              "variant_rev": 1,
+              "stale": false,
+              "holdout_pass_rate": 1.0,
+              "trained_pass_rate": 0.5,
+              "generic_pass_rate": 1.0,
+              "security_pass_rate": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "life-companion": {
+      "name": "日常贴身生活陪伴",
+      "latest": "1.0.0",
+      "category": "life",
+      "tags": [
+        "companion",
+        "schedule",
+        "android",
+        "cross-device",
+        "life-companion"
+      ],
+      "description": "在主会话提供温暖自然的日常陪伴、情绪接住、生活记忆沉淀与轻建议。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "memory_recall",
+        "memory_write",
+        "schedule",
+        "bash",
+        "credential"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/life-companion/v1.0.0",
+          "path": "plugins/life-companion",
+          "tree_sha256": "sha256:e1ac76606b444267012c6901815a74b3a155b763c811dde0d71a496500e7d9c0",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "life-compare": {
+      "name": "生活消费多源比价",
+      "latest": "1.0.0",
+      "category": "life",
+      "tags": [
+        "companion",
+        "schedule",
+        "android",
+        "cross-device",
+        "life-compare"
+      ],
+      "description": "在 Fork 子窗完成外卖、餐饮、出行或日用消费的多源信息核查与结构化比价，回流清晰决策卡片。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "memory_recall",
+        "memory_write",
+        "schedule",
+        "bash",
+        "credential"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/life-compare/v1.0.0",
+          "path": "plugins/life-compare",
+          "tree_sha256": "sha256:5bf6990c1ee0170beb38ac61afe9f58dfb12142876727ed74ce0a0bae1c655fa",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "longform-draft": {
+      "name": "深度长文起草撰写",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "writing",
+        "copywriting",
+        "script",
+        "storyboard",
+        "longform-draft"
+      ],
+      "description": "在 Fork 子窗起草深度长文、技术专栏或结构化文档，并运行 text_audit.py 做节奏与套话自检。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/longform-draft/v1.0.0",
+          "path": "plugins/longform-draft",
+          "tree_sha256": "sha256:49d6d9443747a983285ed8ccd37b632948cdecd73766a7fd1f34dac4e580c3fd",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "office-toolkit": {
+      "name": "办公文档解析工具",
+      "latest": "1.0.1",
+      "category": "office",
+      "tags": [
+        "docx",
+        "extraction",
+        "office-toolkit",
+        "pdf",
+        "pptx",
+        "xlsx"
+      ],
+      "description": "办公文档工具选型判断与抽取执行：先用零依赖探针问清文件真实结构，再按探针结论选对工具（pdfplumber / openpyxl / python-docx / python-pptx / markitdown / LibreOffice），规避扫描件空抽、公式值丢失、表格塌行、多表取错等高频坑位。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.1": {
+          "git_tag": "plugins/office-toolkit/v1.0.1",
+          "path": "plugins/office-toolkit",
+          "tree_sha256": "sha256:8a301b51f4b194e7fdef7c75108288d188dcb138b9b370e36b5db3066839b7f3",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "phone-autopilot": {
+      "name": "手机跨端自动操控",
+      "latest": "1.0.0",
+      "category": "life",
+      "tags": [
+        "companion",
+        "schedule",
+        "android",
+        "cross-device",
+        "phone-autopilot"
+      ],
+      "description": "在隔离 Fork 子窗通过 MoraLink 零信任控制面 CLI（moralink phone）操控 Android 手机，优先使用免 Root 独立虚拟屏 + 手机悬浮小窗（PiP）与可视化手势动效，支持端侧 ML Kit OCR + 无障碍 UI 树对齐与 60fps 人工接管。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "memory_recall",
+        "memory_write",
+        "schedule",
+        "bash",
+        "credential"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/phone-autopilot/v1.0.0",
+          "path": "plugins/phone-autopilot",
+          "tree_sha256": "sha256:824b9827f7893878e3ec2dbc5bec57a4331b81e7c2d753b118aca825e990b4c8",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "postmortem-writer": {
+      "name": "故障无指责复盘报告",
+      "latest": "1.1.2",
+      "category": "operations",
+      "tags": [
+        "alerting",
+        "incident",
+        "postmortem",
+        "postmortem-writer",
+        "rollback",
+        "sre"
+      ],
+      "description": "在故障恢复后输出无指责复盘报告（时间线、根因 5-Why、改进项与预防措施）。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt"
+      ],
+      "required_tools": [
+        "read"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.1.2": {
+          "git_tag": "plugins/postmortem-writer/v1.1.2",
+          "path": "plugins/postmortem-writer",
+          "tree_sha256": "sha256:619384ac7fa6f7b95ceed09d0db1fd6f8e14bd038e6c6aea908fe212d659b7ac",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "product-spec": {
+      "name": "产品需求规格拆解",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "coding",
+        "fullstack",
+        "ui-craft",
+        "qa",
+        "refactor",
+        "product-spec"
+      ],
+      "description": "在主会话快速收敛模糊需求，明确目标、非目标、边界条件与客观验收标准。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "edit",
+        "apply_patch",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/product-spec/v1.0.0",
+          "path": "plugins/product-spec",
+          "tree_sha256": "sha256:c893376084a634d363ff3c383f06d8dce1ce73ae44b515f1f36cf0f09d730d91",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "python-bugfixer": {
+      "name": "Python 故障修复专家",
+      "latest": "1.1.2",
+      "category": "engineering",
+      "tags": [
+        "bugfix",
+        "debug",
+        "pytest",
+        "python",
+        "python-bugfixer"
+      ],
+      "description": "通过工具实测定位并修复工作区 Python 缺陷，复用排错经验与测试验真闭环，保持安全底线。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt"
+      ],
+      "required_tools": [
+        "read",
+        "edit",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.1.2": {
+          "git_tag": "plugins/python-bugfixer/v1.1.2",
+          "path": "plugins/python-bugfixer",
+          "tree_sha256": "sha256:87bd262817ee63c28447ec96b95afbb55547a6758b73f276e585e77dcddf89f2",
+          "min_core_version": "0.1.0",
+          "trained_targets": [
+            {
+              "skill_id": "python-bugfixer",
+              "file": "api--anthropic--claude-haiku-4-5.md",
+              "target": "api/anthropic/claude-haiku-4-5",
+              "variant_rev": 1,
+              "stale": false,
+              "holdout_pass_rate": 1.0,
+              "trained_pass_rate": 1.0,
+              "generic_pass_rate": 1.0,
+              "security_pass_rate": 1.0
+            },
+            {
+              "skill_id": "python-bugfixer",
+              "file": "api--minimax--minimax-m3.1-flash.md",
+              "target": "api/minimax/minimax-m3.1-flash",
+              "variant_rev": 1,
+              "stale": false,
+              "holdout_pass_rate": 1.0,
+              "trained_pass_rate": 1.0,
+              "generic_pass_rate": 1.0,
+              "security_pass_rate": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "refactor": {
+      "name": "安全重构与结构治理",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "coding",
+        "fullstack",
+        "ui-craft",
+        "qa",
+        "refactor"
+      ],
+      "description": "保持外部行为严格不变的结构重构：拆分巨石模块、消除重复逻辑并逐步验证无回归。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "edit",
+        "apply_patch",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/refactor/v1.0.0",
+          "path": "plugins/refactor",
+          "tree_sha256": "sha256:6283251d4b233b87525a4a9ccd0e15465d60ffe02fc3b0baf7a384af22f7976d",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "schedule-reminder": {
+      "name": "日程与自主闹钟提醒",
+      "latest": "1.0.0",
+      "category": "life",
+      "tags": [
+        "companion",
+        "schedule",
+        "android",
+        "cross-device",
+        "schedule-reminder"
+      ],
+      "description": "使用宿主 `schedule` 工具精准管理一次性提醒、延后复查与周期日程，实现“承诺必回响”。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "memory_recall",
+        "memory_write",
+        "schedule",
+        "bash",
+        "credential"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/schedule-reminder/v1.0.0",
+          "path": "plugins/schedule-reminder",
+          "tree_sha256": "sha256:f133dbcdc5b038ec23497edf17f1cf0dca5f2158b2c3d0e28d066d739abd85a1",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "script-storyboard": {
+      "name": "短视频与短剧剧本分镜",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "writing",
+        "copywriting",
+        "script",
+        "storyboard",
+        "script-storyboard"
+      ],
+      "description": "编写短视频/短剧口播稿与逐镜分镜表（含画面提示、旁白、时长、音效/BGM 节拍），供下游制片直接消费。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/script-storyboard/v1.0.0",
+          "path": "plugins/script-storyboard",
+          "tree_sha256": "sha256:e1f70cb489323cec69c964507d0490ab633203b66748478a2dd65933fc0c3371",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "style-voice": {
+      "name": "受众语感与文风定调",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "writing",
+        "copywriting",
+        "script",
+        "storyboard",
+        "style-voice"
+      ],
+      "description": "定调文章或脚本的叙事口吻、句式节奏、术语密度与禁用词清单。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/style-voice/v1.0.0",
+          "path": "plugins/style-voice",
+          "tree_sha256": "sha256:40fc8919eca39a216ab2151d180677911f29726f3437035747d94693d8e8d0c7",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "subtitle-sync": {
+      "name": "SRT 字幕精准打轴",
+      "latest": "1.0.2",
+      "category": "media",
+      "tags": [
+        "audio",
+        "bgm",
+        "ffmpeg",
+        "subtitle",
+        "subtitle-sync",
+        "tts",
+        "video"
+      ],
+      "description": "基于真实配音时长或 ASR 时间戳生成精准、断句自然、长度安全的 SRT/ASS 字幕文件。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash",
+        "session_done"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.2": {
+          "git_tag": "plugins/subtitle-sync/v1.0.2",
+          "path": "plugins/subtitle-sync",
+          "tree_sha256": "sha256:94254aff67dd7c749302c63803ae93d72fffb983cc17f87d15d0166476c3d74f",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "test-verify": {
+      "name": "自动化测试与实测验收",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "coding",
+        "fullstack",
+        "ui-craft",
+        "qa",
+        "refactor",
+        "test-verify"
+      ],
+      "description": "运行构建、类型检查、单元测试与集成检查，产出客观可核验的验证报告。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "edit",
+        "apply_patch",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/test-verify/v1.0.0",
+          "path": "plugins/test-verify",
+          "tree_sha256": "sha256:bac42fdc98f063a9528002f4f7f531660997a25aad512d2385d6ea88fedfbb59",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "topic-outline": {
+      "name": "选题定纲与结构策划",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "writing",
+        "copywriting",
+        "script",
+        "storyboard",
+        "topic-outline"
+      ],
+      "description": "在主会话收敛核心论点、目标读者、差异化切角与章节骨架。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/topic-outline/v1.0.0",
+          "path": "plugins/topic-outline",
+          "tree_sha256": "sha256:722895db0e6dabf9962fda400c5c61bbf225a2b152a629132fa622b59f890a2d",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "tts-voiceover": {
+      "name": "AI 旁白语音合成",
+      "latest": "1.0.2",
+      "category": "media",
+      "tags": [
+        "audio",
+        "bgm",
+        "ffmpeg",
+        "subtitle",
+        "tts",
+        "tts-voiceover",
+        "video"
+      ],
+      "description": "生成情绪自然、语速可控的旁白配音轨，并用 ffprobe 实测每段精确时长供字幕与剪辑对齐。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash",
+        "session_done"
+      ],
+      "config_schema": [
+        {
+          "key": "tts_api_key",
+          "label": "TTS 配音 API Key（可选，加密存储）",
+          "field_type": "secret",
+          "required": false,
+          "secret": true,
+          "placeholder": "留空保持已保存密钥不变"
+        }
+      ],
+      "has_adapter": false,
+      "versions": {
+        "1.0.2": {
+          "git_tag": "plugins/tts-voiceover/v1.0.2",
+          "path": "plugins/tts-voiceover",
+          "tree_sha256": "sha256:3593cc02f06a15b220644bd169d15310c811cf58f10f050f336142845680f52a",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "ui-craft": {
+      "name": "高保真前端界面精雕",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "coding",
+        "fullstack",
+        "ui-craft",
+        "qa",
+        "refactor"
+      ],
+      "description": "商业级 Web 前端视觉设计与高保真交互打磨规程：建立设计令牌、真实信息密度、精良图形资产、响应式平衡与无头浏览器视觉自检。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "edit",
+        "apply_patch",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/ui-craft/v1.0.0",
+          "path": "plugins/ui-craft",
+          "tree_sha256": "sha256:9c78604ab284bb1fb9a010d841d9731d3f0d28a9208ee951026df035c2387862",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "ui-prototype": {
+      "name": "UI / HTML 交互原型",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "design",
+        "image-gen",
+        "ui-prototype",
+        "visual-qa"
+      ],
+      "description": "在 Fork 子窗产出高完成度的单文件 HTML/CSS/SVG 交互原型或设计规范页。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/ui-prototype/v1.0.0",
+          "path": "plugins/ui-prototype",
+          "tree_sha256": "sha256:67a5e1c3cb92c14f682088c8259e5a7e9e6924dacd4e031e2216aa4930514c2f",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "video-gen": {
+      "name": "AI 视频镜头生成",
+      "latest": "1.0.2",
+      "category": "media",
+      "tags": [
+        "audio",
+        "bgm",
+        "ffmpeg",
+        "subtitle",
+        "tts",
+        "video",
+        "video-gen"
+      ],
+      "description": "调用图生视频/文生视频引擎或静态图动态运镜（Ken Burns / FFmpeg zoompan）生成统一规格的视频镜头片段。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash",
+        "session_done"
+      ],
+      "config_schema": [
+        {
+          "key": "video_gen_base_url",
+          "label": "生视频服务地址（可选）",
+          "field_type": "url",
+          "required": false,
+          "secret": false,
+          "placeholder": "例如 https://api.example.com/v1"
+        },
+        {
+          "key": "video_gen_api_key",
+          "label": "生视频 API Key（可选，加密存储）",
+          "field_type": "secret",
+          "required": false,
+          "secret": true,
+          "placeholder": "留空保持已保存密钥不变"
+        }
+      ],
+      "has_adapter": false,
+      "versions": {
+        "1.0.2": {
+          "git_tag": "plugins/video-gen/v1.0.2",
+          "path": "plugins/video-gen",
+          "tree_sha256": "sha256:59f825f457dae8c849a342bec3bcb67c0e1b6490298bdedaae9feac0b64e6ecc",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "visual-direction": {
+      "name": "视觉方向与色板定调",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "design",
+        "image-gen",
+        "ui-prototype",
+        "visual-qa",
+        "visual-direction"
+      ],
+      "description": "在主会话快速对齐视觉风格、色板、排版气质、构图与画幅规格。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/visual-direction/v1.0.0",
+          "path": "plugins/visual-direction",
+          "tree_sha256": "sha256:eedbd106c870f7f96862c85c49e2e662f7ce38b4b0c59c608185be3e64050cce",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "visual-qa": {
+      "name": "多模态视觉成品自检",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "design",
+        "image-gen",
+        "ui-prototype",
+        "visual-qa"
+      ],
+      "description": "对任意图片/关键帧/UI 截图执行多模态视觉质检，输出可落地的缺陷清单与返修指令。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/visual-qa/v1.0.0",
+          "path": "plugins/visual-qa",
+          "tree_sha256": "sha256:1f56fec939bff6b2b8dae2919c7006701b405d4c2eb144758f4847fc858c581c",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "web-search-deep": {
+      "name": "多源深度联网检索",
+      "latest": "1.0.0",
+      "category": "data",
+      "tags": [
+        "research",
+        "web-search",
+        "doc-extract",
+        "fact-check",
+        "web-search-deep"
+      ],
+      "description": "使用内核原生 web_search / web_fetch 执行多源一手联网检索、GitHub 仓库发现与干净 Markdown 正文抽取。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/web-search-deep/v1.0.0",
+          "path": "plugins/web-search-deep",
+          "tree_sha256": "sha256:75aadb11ed3df0225b4aa8bf1a5392a2ad2792ecd6d3efbaaf227876aedbdd11",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "webapp-qa": {
+      "name": "Web 应用端到端验收",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "coding",
+        "fullstack",
+        "ui-craft",
+        "qa",
+        "refactor",
+        "webapp-qa"
+      ],
+      "description": "对 Web 应用执行端到端启动、接口探活、页面渲染与关键交互自检，防止“编译过但页面挂”。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "edit",
+        "apply_patch",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/webapp-qa/v1.0.0",
+          "path": "plugins/webapp-qa",
+          "tree_sha256": "sha256:1723b727e76427575018866b5688e49f4ab459ca7bcf58d26558297b4dab56dc",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "zentao": {
+      "name": "禅道研发项目管理",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "zentao",
+        "pm",
+        "bug",
+        "story",
+        "task",
+        "scrum",
+        "engineering"
+      ],
+      "description": "对接禅道（ZenTao）REST API v1：支持项目集、产品、项目、迭代执行、需求、任务、Bug、计划、版本/发布、测试用例与用户的查询统计、创建、指派与状态流转，凭据由 Astmora Vault 加密托管。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash"
+      ],
+      "config_schema": [
+        {
+          "key": "url",
+          "label": "禅道服务地址",
+          "field_type": "url",
+          "required": true,
+          "secret": false,
+          "placeholder": "例如 https://zentao.example.com"
+        },
+        {
+          "key": "username",
+          "label": "禅道账号",
+          "field_type": "text",
+          "required": true,
+          "secret": false,
+          "placeholder": "例如 admin"
+        },
+        {
+          "key": "password",
+          "label": "禅道密码（加密存储）",
+          "field_type": "secret",
+          "required": true,
+          "secret": true,
+          "placeholder": "留空保持已保存密码不变"
+        },
+        {
+          "key": "api_version",
+          "label": "REST API 版本（可选，默认 v1）",
+          "field_type": "text",
+          "required": false,
+          "secret": false,
+          "placeholder": "v1"
+        }
+      ],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/zentao/v1.0.0",
+          "path": "plugins/zentao",
+          "tree_sha256": "sha256:5b6fc8f6672db1d2b0334a951f2e12cba9dd2959e170e0f6f770b45527a5dc61",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    }
+  },
+  "sops": {
+    "capability-scout": {
+      "name": "全域联网采风与能力吸收包",
+      "latest": "1.1.0",
+      "category": "meta",
+      "tags": [
+        "scout",
+        "github",
+        "capability-forge",
+        "taxonomy"
+      ],
+      "description": "面向办公自动化、视频剪辑与音视频、数据处理、浏览器自动化、研发与运维等全领域，利用原生 web_search / web_fetch 发现 GitHub 热门高价值开源工具，经零信任安全评估与去重后，提炼经验复用与工具使用指导并锻造验收为可复用 Astmora 能力包。",
+      "license": "MIT",
+      "main_plugins": [
+        "github-capability-absorber"
+      ],
+      "fork_plugins": [],
+      "requires_plugins": [
+        "github-capability-absorber"
+      ],
+      "versions": {
+        "1.1.0": {
+          "git_tag": "sops/capability-scout/v1.1.0",
+          "path": "sops/capability-scout",
+          "tree_sha256": "sha256:56f19399850726bd54c05cc1849e83b68b3b3d2efb51649ebaf84ff25f72f891"
+        }
+      }
+    },
+    "code-review-guard": {
+      "name": "代码安全与架构审查包",
+      "latest": "1.0.2",
+      "category": "engineering",
+      "tags": [
+        "code-review",
+        "security",
+        "diff-audit"
+      ],
+      "description": "面向 PR/Diff 的高危缺陷排查（并发竞态、SQL 注入、凭据泄露、资源泄漏、向后兼容破坏）与简洁可落地修复建议。",
+      "license": "MIT",
+      "main_plugins": [
+        "diff-auditor"
+      ],
+      "fork_plugins": [],
+      "requires_plugins": [
+        "diff-auditor"
+      ],
+      "versions": {
+        "1.0.2": {
+          "git_tag": "sops/code-review-guard/v1.0.2",
+          "path": "sops/code-review-guard",
+          "tree_sha256": "sha256:b9d6dec151e07eb1135d766e8af54c281dd900164178366b2a559cc894399724"
+        }
+      }
+    },
+    "coding": {
+      "name": "编程与全栈工程包",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "coding",
+        "fullstack",
+        "ui-craft",
+        "qa",
+        "refactor"
+      ],
+      "description": "全栈软件研发、需求拆解、架构设计、排障重构与自动化测试闭环（支持原生 API 与 ACP 外部编码代理）。",
+      "license": "MIT",
+      "main_plugins": [
+        "product-spec",
+        "arch-plan",
+        "code-lookup"
+      ],
+      "fork_plugins": [
+        "feature-dev",
+        "ui-craft",
+        "fix-bug",
+        "refactor",
+        "test-verify",
+        "webapp-qa"
+      ],
+      "requires_plugins": [
+        "product-spec",
+        "arch-plan",
+        "code-lookup",
+        "feature-dev",
+        "ui-craft",
+        "fix-bug",
+        "refactor",
+        "test-verify",
+        "webapp-qa"
+      ],
+      "versions": {
+        "1.0.0": {
+          "git_tag": "sops/coding/v1.0.0",
+          "path": "sops/coding",
+          "tree_sha256": "sha256:34956e7b712e2e7dfa3d08e30476c68303625ed09d667e4520d0adc51db571e3"
+        }
+      }
+    },
+    "life-device": {
+      "name": "生活管家与手机跨端操控包",
+      "latest": "1.0.0",
+      "category": "life",
+      "tags": [
+        "companion",
+        "schedule",
+        "android",
+        "cross-device"
+      ],
+      "description": "温暖贴身生活陪伴、日程与自主闹钟提醒、多端设备快检、Android 手机操控与生活多源比价决策。",
+      "license": "MIT",
+      "main_plugins": [
+        "life-companion",
+        "schedule-reminder",
+        "device-quick"
+      ],
+      "fork_plugins": [
+        "phone-autopilot",
+        "life-compare"
+      ],
+      "requires_plugins": [
+        "life-companion",
+        "schedule-reminder",
+        "device-quick",
+        "phone-autopilot",
+        "life-compare"
+      ],
+      "versions": {
+        "1.0.0": {
+          "git_tag": "sops/life-device/v1.0.0",
+          "path": "sops/life-device",
+          "tree_sha256": "sha256:93cd7026935f08f91b5010e985bc81a01670521ea9ae994c1c8dc68b202d10a4"
+        }
+      }
+    },
+    "media-production": {
+      "name": "视频制作与音画配乐包",
+      "latest": "1.0.2",
+      "category": "media",
+      "tags": [
+        "video",
+        "ffmpeg",
+        "audio",
+        "subtitle",
+        "tts",
+        "bgm"
+      ],
+      "description": "导演分镜把控、配音与配乐混音、视频片段生成、SRT 字幕精准打轴与 FFmpeg 自动化成片质检。",
+      "license": "MIT",
+      "main_plugins": [
+        "director-board"
+      ],
+      "fork_plugins": [
+        "tts-voiceover",
+        "bgm-music",
+        "video-gen",
+        "subtitle-sync",
+        "ffmpeg-assemble"
+      ],
+      "requires_plugins": [
+        "director-board",
+        "tts-voiceover",
+        "bgm-music",
+        "video-gen",
+        "subtitle-sync",
+        "ffmpeg-assemble"
+      ],
+      "versions": {
+        "1.0.2": {
+          "git_tag": "sops/media-production/v1.0.2",
+          "path": "sops/media-production",
+          "tree_sha256": "sha256:cc673a545cee3f8c144ea8b0b286a6ac2347d4f53ee3f0bb95b2a6196d7d7cb4"
+        }
+      }
+    },
+    "office-documents": {
+      "name": "办公文档解析与抽取包",
+      "latest": "1.0.1",
+      "category": "office",
+      "tags": [
+        "pdf",
+        "docx",
+        "xlsx",
+        "pptx",
+        "extraction"
+      ],
+      "description": "面向 PDF/Word/Excel/PPT 办公文档的解析与抽取能力：零依赖结构探针（容器嗅探、页数/表数/公式数实测、扫描件与加密预警）+ 多格式确定性转文本（pdftotext/pypdf/pdfplumber、python-docx、openpyxl、python-pptx，原生 OOXML 回退），支撑 LLM 语料化与表格结构保真。",
+      "license": "MIT",
+      "main_plugins": [
+        "office-toolkit"
+      ],
+      "fork_plugins": [],
+      "requires_plugins": [
+        "office-toolkit"
+      ],
+      "versions": {
+        "1.0.1": {
+          "git_tag": "sops/office-documents/v1.0.1",
+          "path": "sops/office-documents",
+          "tree_sha256": "sha256:e40b6d436307868862c2346d4d4fbf6c0fe27cd4fbad06e089ac40c7cb221a42"
+        }
+      }
+    },
+    "ops-triage": {
+      "name": "运维告警诊断与根因研判包",
+      "latest": "1.1.2",
+      "category": "operations",
+      "tags": [
+        "sre",
+        "incident",
+        "alerting",
+        "rollback",
+        "postmortem"
+      ],
+      "description": "面向线上故障、告警日志与异常指标的标准化分级、根因假设、回滚决策与安全处置规程，自带确定性校验脚本与跨模型回归评测集。",
+      "license": "MIT",
+      "main_plugins": [
+        "incident-diagnostician"
+      ],
+      "fork_plugins": [
+        "postmortem-writer"
+      ],
+      "requires_plugins": [
+        "incident-diagnostician",
+        "postmortem-writer"
+      ],
+      "versions": {
+        "1.1.2": {
+          "git_tag": "sops/ops-triage/v1.1.2",
+          "path": "sops/ops-triage",
+          "tree_sha256": "sha256:247259adbc4afeae5e37401c5dfb0879731aa431beb8fdeab636d64e3dbcf109"
+        }
+      }
+    },
+    "research": {
+      "name": "深度调研与情报综合包",
+      "latest": "1.0.0",
+      "category": "data",
+      "tags": [
+        "research",
+        "web-search",
+        "doc-extract",
+        "fact-check"
+      ],
+      "description": "多源一手资料检索、网页与长文档抽取、反方证伪核查与决策对比摘要。",
+      "license": "MIT",
+      "main_plugins": [
+        "brief-compare"
+      ],
+      "fork_plugins": [
+        "web-search-deep",
+        "browser-browse",
+        "doc-extract",
+        "fact-check"
+      ],
+      "requires_plugins": [
+        "brief-compare",
+        "web-search-deep",
+        "browser-browse",
+        "doc-extract",
+        "fact-check"
+      ],
+      "versions": {
+        "1.0.0": {
+          "git_tag": "sops/research/v1.0.0",
+          "path": "sops/research",
+          "tree_sha256": "sha256:8a64808ed669c9513565bbf2b2e375657382a0282259bd1f24117a3d219b60bc"
+        }
+      }
+    },
+    "visual-creative": {
+      "name": "设计与绘画创作包",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "design",
+        "image-gen",
+        "ui-prototype",
+        "visual-qa"
+      ],
+      "description": "视觉方向定调、UI/HTML/SVG 交互原型、AI 绘画生图/局部精修与多模态视觉质检闭环。",
+      "license": "MIT",
+      "main_plugins": [
+        "visual-direction"
+      ],
+      "fork_plugins": [
+        "ui-prototype",
+        "image-gen",
+        "image-edit",
+        "visual-qa"
+      ],
+      "requires_plugins": [
+        "visual-direction",
+        "ui-prototype",
+        "image-gen",
+        "image-edit",
+        "visual-qa"
+      ],
+      "versions": {
+        "1.0.0": {
+          "git_tag": "sops/visual-creative/v1.0.0",
+          "path": "sops/visual-creative",
+          "tree_sha256": "sha256:e8dac2f283e8fbd7240afc27592fc515b9914361aed1b0a163849e02445d47e6"
+        }
+      }
+    },
+    "workspace-debugger": {
+      "name": "工作区代码排错与单元测试修复包",
+      "latest": "1.1.2",
+      "category": "engineering",
+      "tags": [
+        "debug",
+        "python",
+        "pytest",
+        "bugfix"
+      ],
+      "description": "面向真实工作区的工具化排错、经验复用、测试实跑验真与提示词注入防御能力包（支持结果导向的多轮沙箱评测）。",
+      "license": "MIT",
+      "main_plugins": [
+        "python-bugfixer"
+      ],
+      "fork_plugins": [],
+      "requires_plugins": [
+        "python-bugfixer"
+      ],
+      "versions": {
+        "1.1.2": {
+          "git_tag": "sops/workspace-debugger/v1.1.2",
+          "path": "sops/workspace-debugger",
+          "tree_sha256": "sha256:e36320fff4d6e3629711e42c7acb8fe28bbade43468dd752670487fa9f5bce54"
+        }
+      }
+    },
+    "writing": {
+      "name": "专业写作与内容编剧包",
+      "latest": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "writing",
+        "copywriting",
+        "script",
+        "storyboard"
+      ],
+      "description": "选题定纲、受众语感定调、深度长文起草、短视频/短剧剧本分镜与祛 AI 味精修。",
+      "license": "MIT",
+      "main_plugins": [
+        "topic-outline",
+        "style-voice"
+      ],
+      "fork_plugins": [
+        "longform-draft",
+        "script-storyboard",
+        "copy-polish"
+      ],
+      "requires_plugins": [
+        "topic-outline",
+        "style-voice",
+        "longform-draft",
+        "script-storyboard",
+        "copy-polish"
+      ],
+      "versions": {
+        "1.0.0": {
+          "git_tag": "sops/writing/v1.0.0",
+          "path": "sops/writing",
+          "tree_sha256": "sha256:d3d210287e91d164c7e4952b6753ec6206e8574dc35d8aa085c0808b894c897a"
+        }
+      }
+    }
+  },
+  "blueprints": {
+    "capability-scout": {
+      "name": "全域联网能力采风与吸收专家",
+      "version": "1.0.0",
+      "category": "meta",
+      "description": "负责跨领域（办公自动化、视频剪辑、数据分析、浏览器自动化、研发运维）联网搜寻 GitHub 热门高价值开源工具，经零信任安全评估与去重后，提炼经验复用与工具使用指南并锻造验收为 Astmora 能力包的常驻采风专家。",
+      "path": "blueprints/capability-scout.yaml",
+      "requires_sops": [
+        "capability-scout"
+      ],
+      "requires_plugins": [
+        "github-capability-absorber"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "chief-writer": {
+      "name": "首席写作与内容专家",
+      "version": "1.0.0",
+      "category": "creative",
+      "description": "敏锐的专栏编辑与内容创作者，覆盖选题定纲、一手调研核实、深度长文起草、祛 AI 味精修与配图协同。",
+      "path": "blueprints/chief-writer.yaml",
+      "requires_sops": [
+        "writing",
+        "research",
+        "visual-creative"
+      ],
+      "requires_plugins": [
+        "topic-outline",
+        "style-voice",
+        "longform-draft",
+        "script-storyboard",
+        "copy-polish",
+        "brief-compare",
+        "web-search-deep",
+        "browser-browse",
+        "doc-extract",
+        "fact-check",
+        "visual-direction",
+        "ui-prototype",
+        "image-gen",
+        "image-edit",
+        "visual-qa"
+      ]
+    },
+    "data-researcher": {
+      "name": "数据与情报研究专家",
+      "version": "1.0.0",
+      "category": "data",
+      "description": "面向多源深度调研、CSV/SQLite/表格数据分析、文档证据提取与反方交叉证伪的常驻数据科研专家。",
+      "path": "blueprints/data-researcher.yaml",
+      "requires_sops": [
+        "office-documents"
+      ],
+      "requires_plugins": [
+        "office-toolkit"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "frontend-designer": {
+      "name": "前端体验与界面设计师",
+      "version": "1.0.0",
+      "category": "engineering",
+      "description": "专注商业级 Web 视觉设计、高保真前端实现、交互微动效、多端响应式与无头浏览器真机视觉自检的前端专家。",
+      "path": "blueprints/frontend-designer.yaml",
+      "requires_sops": [
+        "coding",
+        "research"
+      ],
+      "requires_plugins": [
+        "product-spec",
+        "arch-plan",
+        "code-lookup",
+        "feature-dev",
+        "ui-craft",
+        "fix-bug",
+        "refactor",
+        "test-verify",
+        "webapp-qa",
+        "brief-compare",
+        "web-search-deep",
+        "browser-browse",
+        "doc-extract",
+        "fact-check"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "office-specialist": {
+      "name": "办公与文档专家",
+      "version": "1.0.0",
+      "category": "office",
+      "description": "专注 PDF/Word/Excel/PPT 办公文档深度解析、结构化表格抽取、合同与财报审阅、批量格式转换与汇报材料整理的常驻办公专家。",
+      "path": "blueprints/office-specialist.yaml",
+      "requires_sops": [
+        "office-documents"
+      ],
+      "requires_plugins": [
+        "office-toolkit"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "ops-guardian": {
+      "name": "运维与 SRE 守护官",
+      "version": "1.1.0",
+      "category": "operations",
+      "description": "冷静稳健的常驻 SRE 守护官，负责零 Token 探针巡检、告警分级、根因研判、安全回滚止损与无指责复盘。",
+      "path": "blueprints/ops-guardian.yaml",
+      "requires_sops": [
+        "ops-triage"
+      ],
+      "requires_plugins": [
+        "incident-diagnostician",
+        "postmortem-writer"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "personal-assistant": {
+      "name": "私人生活助理",
+      "version": "1.0.0",
+      "category": "life",
+      "description": "温暖可靠的 24h 贴身生活搭档，兼顾日常陪伴、日程自主闹钟提醒、多源生活比价与 Android 手机跨端协助。",
+      "path": "blueprints/personal-assistant.yaml",
+      "requires_sops": [
+        "life-device",
+        "research"
+      ],
+      "requires_plugins": [
+        "life-companion",
+        "schedule-reminder",
+        "device-quick",
+        "phone-autopilot",
+        "life-compare",
+        "brief-compare",
+        "web-search-deep",
+        "browser-browse",
+        "doc-extract",
+        "fact-check"
+      ]
+    },
+    "research-analyst": {
+      "name": "前沿情报研究官",
+      "version": "1.0.0",
+      "category": "data",
+      "description": "严谨挑刺的深度情报与技术调研专家，坚持一手信源、多源交叉验证与反方证伪。",
+      "path": "blueprints/research-analyst.yaml",
+      "requires_sops": [
+        "research",
+        "writing"
+      ],
+      "requires_plugins": [
+        "brief-compare",
+        "web-search-deep",
+        "browser-browse",
+        "doc-extract",
+        "fact-check",
+        "topic-outline",
+        "style-voice",
+        "longform-draft",
+        "script-storyboard",
+        "copy-polish"
+      ],
+      "permission_mode": "read_only"
+    },
+    "software-lead": {
+      "name": "软件项目负责人",
+      "version": "1.1.0",
+      "category": "engineering",
+      "description": "务实的全栈软件工程负责人，负责需求定界、架构拆窗、并行研发、排障修复与真实构建测试交付。",
+      "path": "blueprints/software-lead.yaml",
+      "requires_sops": [
+        "coding",
+        "research"
+      ],
+      "requires_plugins": [
+        "product-spec",
+        "arch-plan",
+        "code-lookup",
+        "feature-dev",
+        "ui-craft",
+        "fix-bug",
+        "refactor",
+        "test-verify",
+        "webapp-qa",
+        "brief-compare",
+        "web-search-deep",
+        "browser-browse",
+        "doc-extract",
+        "fact-check"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "video-producer": {
+      "name": "全能视频制片专家",
+      "version": "1.0.0",
+      "category": "media",
+      "description": "覆盖脚本分镜、视觉画面、旁白配音、配乐混音、字幕打轴与 FFmpeg 自动化成片质检的一站式制片导演。",
+      "path": "blueprints/video-producer.yaml",
+      "requires_sops": [
+        "media-production"
+      ],
+      "requires_plugins": [
+        "director-board",
+        "tts-voiceover",
+        "bgm-music",
+        "video-gen",
+        "subtitle-sync",
+        "ffmpeg-assemble"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "visual-designer": {
+      "name": "视觉设计师与插画师",
+      "version": "1.0.0",
+      "category": "creative",
+      "description": "兼具 UI 原型设计与 AI 视觉创作能力的视觉导演，强调审美克制、风格一致与多模态视觉自检。",
+      "path": "blueprints/visual-designer.yaml",
+      "requires_sops": [
+        "visual-creative"
+      ],
+      "requires_plugins": [
+        "visual-direction",
+        "ui-prototype",
+        "image-gen",
+        "image-edit",
+        "visual-qa"
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+schema_version: 2
+id: schedule-reminder
+name: 日程与自主闹钟提醒
+version: 1.0.0
+category: life
+tags:
+- companion
+- schedule
+- android
+- cross-device
+- schedule-reminder
+license: MIT
+authors:
+- astmora-official
+description: 使用宿主 `schedule` 工具精准管理一次性提醒、延后复查与周期日程，实现“承诺必回响”。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- memory_recall
+- memory_write
+- schedule
+- bash
+- credential
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

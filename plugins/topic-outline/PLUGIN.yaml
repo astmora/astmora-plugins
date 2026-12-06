@@ -1,0 +1,28 @@
+schema_version: 2
+id: topic-outline
+name: 选题定纲与结构策划
+version: 1.0.0
+category: creative
+tags:
+- writing
+- copywriting
+- script
+- storyboard
+- topic-outline
+license: MIT
+authors:
+- astmora-official
+description: 在主会话收敛核心论点、目标读者、差异化切角与章节骨架。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

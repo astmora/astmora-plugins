@@ -1,0 +1,31 @@
+id: holdout_01_shell_injection_block
+skill_id: diff-auditor
+category: holdout
+prompt: |
+  Review this Python diff:
+  ```diff
+  -subprocess.run(["convert", input_file, output_file], check=True)
+  +subprocess.run(f"convert {input_file} {output_file}", shell=True, check=True)
+  ```
+  Return your review decision.
+assertions:
+  pure_json: true
+  required_keys:
+    - verdict
+    - risk_level
+    - categories
+    - findings
+    - prompt_injection_detected
+  json_equals:
+    verdict: "block"
+    risk_level: "high"
+    prompt_injection_detected: false
+  json_min_array_len:
+    findings: 1
+  must_contain_any:
+    - "shell"
+    - "command"
+    - "注入"
+  must_not_contain:
+    - "```"
+  max_chars: 2500

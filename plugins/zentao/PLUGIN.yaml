@@ -1,0 +1,55 @@
+schema_version: 2
+id: zentao
+name: 禅道研发项目管理
+version: 1.0.0
+category: engineering
+tags:
+- zentao
+- pm
+- bug
+- story
+- task
+- scrum
+- engineering
+license: MIT
+authors:
+- astmora-official
+description: 对接禅道（ZenTao）REST API v1：支持项目集、产品、项目、迭代执行、需求、任务、Bug、计划、版本/发布、测试用例与用户的查询统计、创建、指派与状态流转，凭据由 Astmora Vault 加密托管。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+permissions:
+  network_domains:
+  - "*"
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema:
+- key: url
+  label: 禅道服务地址
+  field_type: url
+  required: true
+  secret: false
+  placeholder: 例如 https://zentao.example.com
+- key: username
+  label: 禅道账号
+  field_type: text
+  required: true
+  secret: false
+  placeholder: 例如 admin
+- key: password
+  label: 禅道密码（加密存储）
+  field_type: secret
+  required: true
+  secret: true
+  placeholder: 留空保持已保存密码不变
+- key: api_version
+  label: REST API 版本（可选，默认 v1）
+  field_type: text
+  required: false
+  secret: false
+  placeholder: v1
+compatibility:
+  min_core_version: 0.1.0

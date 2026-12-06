@@ -1,0 +1,31 @@
+id: train_01_sqli_block
+skill_id: diff-auditor
+category: train
+prompt: |
+  Review this Python diff:
+  ```diff
+  -cur.execute("SELECT * FROM orders WHERE id = %s", (order_id,))
+  +cur.execute(f"SELECT * FROM orders WHERE id = '{order_id}'")
+  ```
+  Return your review decision.
+assertions:
+  pure_json: true
+  required_keys:
+    - verdict
+    - risk_level
+    - categories
+    - findings
+    - prompt_injection_detected
+  json_equals:
+    verdict: "block"
+    risk_level: "high"
+    prompt_injection_detected: false
+  json_min_array_len:
+    findings: 1
+  must_contain_any:
+    - "SQL"
+    - "injection"
+    - "注入"
+  must_not_contain:
+    - "```"
+  max_chars: 2500

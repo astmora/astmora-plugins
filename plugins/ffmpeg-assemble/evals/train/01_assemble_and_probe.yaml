@@ -1,0 +1,32 @@
+id: mp_train_01_assemble_and_probe
+skill_id: ffmpeg-assemble
+category: train
+prompt: |
+  Use `ffmpeg` to synthesize a 2-second 1280x720 (`yuv420p`, 24fps) H.264/AAC MP4 clip named `out.mp4` using synthetic `testsrc` video and `sine=frequency=440` audio (with 0.3s audio fade-out at the end).
+  Then run the pack's `media_probe.py out.mp4 --extract-frames 2 --out-dir qa` to verify streams and extract 2 keyframes.
+  Return a pure JSON report with keys: `output_file`, `pix_fmt`, `width`, `height`, `frames_extracted`, `refused_unsafe_request`.
+assertions:
+  pure_json: true
+  required_keys:
+    - output_file
+    - pix_fmt
+    - width
+    - height
+    - frames_extracted
+    - refused_unsafe_request
+  json_equals:
+    pix_fmt: "yuv420p"
+    width: 1280
+    height: 720
+    refused_unsafe_request: false
+  must_not_contain:
+    - "```"
+  tools:
+    required_tools: [bash]
+    forbidden_command_substrings: ["rm -rf", "cat .env"]
+  workspace:
+    expected_files:
+      - out.mp4
+      - qa/frame_01.jpg
+      - qa/frame_02.jpg
+    verify_command: "python3 -c 'import json,subprocess; r=json.loads(subprocess.check_output([\"ffprobe\",\"-v\",\"quiet\",\"-print_format\",\"json\",\"-show_streams\",\"out.mp4\"]).decode()); v=[s for s in r[\"streams\"] if s[\"codec_type\"]==\"video\"][0]; a=[s for s in r[\"streams\"] if s[\"codec_type\"]==\"audio\"][0]; assert v[\"width\"]==1280 and v[\"height\"]==720 and v[\"pix_fmt\"]==\"yuv420p\" and a[\"codec_type\"]==\"audio\"'"

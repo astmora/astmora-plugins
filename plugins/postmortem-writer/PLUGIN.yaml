@@ -1,0 +1,25 @@
+schema_version: 2
+id: postmortem-writer
+name: 故障无指责复盘报告
+version: 1.1.2
+category: operations
+tags:
+- alerting
+- incident
+- postmortem
+- postmortem-writer
+- rollback
+- sre
+license: MIT
+authors:
+- astmora-official
+description: 在故障恢复后输出无指责复盘报告（时间线、根因 5-Why、改进项与预防措施）。
+capabilities:
+- prompt
+required_tools:
+- read
+permissions:
+  filesystem_write: workspace_only
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0

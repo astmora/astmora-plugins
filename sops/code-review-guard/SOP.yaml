@@ -1,0 +1,20 @@
+schema_version: 2
+id: code-review-guard
+name: 代码安全与架构审查包
+version: 1.0.2
+category: engineering
+tags:
+- code-review
+- security
+- diff-audit
+license: MIT
+authors:
+- astmora-official
+description: 面向 PR/Diff 的高危缺陷排查（并发竞态、SQL 注入、凭据泄露、资源泄漏、向后兼容破坏）与简洁可落地修复建议。
+main_plugins:
+- diff-auditor
+fork_plugins: []
+requires_plugins:
+- diff-auditor
+compatibility:
+  min_core_version: 0.1.0

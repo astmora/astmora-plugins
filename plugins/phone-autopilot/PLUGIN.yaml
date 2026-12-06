@@ -1,0 +1,32 @@
+schema_version: 2
+id: phone-autopilot
+name: 手机跨端自动操控
+version: 1.0.0
+category: life
+tags:
+- companion
+- schedule
+- android
+- cross-device
+- phone-autopilot
+license: MIT
+authors:
+- astmora-official
+description: 在隔离 Fork 子窗通过 MoraLink 零信任控制面 CLI（moralink phone）操控 Android 手机，优先使用免
+  Root 独立虚拟屏 + 手机悬浮小窗（PiP）与可视化手势动效，支持端侧 ML Kit OCR + 无障碍 UI 树对齐与 60fps 人工接管。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- memory_recall
+- memory_write
+- schedule
+- bash
+- credential
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

@@ -1,0 +1,35 @@
+schema_version: 2
+id: ffmpeg-assemble
+name: FFmpeg 成片剪辑质检
+version: 1.0.2
+category: media
+tags:
+- audio
+- bgm
+- ffmpeg
+- ffmpeg-assemble
+- subtitle
+- tts
+- video
+license: MIT
+authors:
+- astmora-official
+description: 使用 FFmpeg 将多段画面、旁白、闪避混音后的 BGM 与字幕一次性确定性合成成片，并自动探针 + 抽帧视觉质检。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+- session_done
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0
+evals:
+  suite: evals/suite.yaml
+  min_pass_rate: 0.85

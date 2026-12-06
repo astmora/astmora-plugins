@@ -1,0 +1,43 @@
+schema_version: 2
+id: video-gen
+name: AI 视频镜头生成
+version: 1.0.2
+category: media
+tags:
+- audio
+- bgm
+- ffmpeg
+- subtitle
+- tts
+- video
+- video-gen
+license: MIT
+authors:
+- astmora-official
+description: 调用图生视频/文生视频引擎或静态图动态运镜（Ken Burns / FFmpeg zoompan）生成统一规格的视频镜头片段。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+- session_done
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema:
+- key: video_gen_base_url
+  label: 生视频服务地址（可选）
+  field_type: url
+  required: false
+  secret: false
+  placeholder: 例如 https://api.example.com/v1
+- key: video_gen_api_key
+  label: 生视频 API Key（可选，加密存储）
+  field_type: secret
+  required: false
+  secret: true
+  placeholder: 留空保持已保存密钥不变
+compatibility:
+  min_core_version: 0.1.0

@@ -1,0 +1,33 @@
+schema_version: 2
+id: visual-creative
+name: 设计与绘画创作包
+version: 1.0.0
+category: creative
+tags:
+- design
+- image-gen
+- ui-prototype
+- visual-qa
+license: MIT
+authors:
+- astmora-official
+description: 视觉方向定调、UI/HTML/SVG 交互原型、AI 绘画生图/局部精修与多模态视觉质检闭环。
+main_plugins:
+- visual-direction
+fork_plugins:
+- ui-prototype
+- image-gen
+- image-edit
+- visual-qa
+requires_plugins:
+- visual-direction
+- ui-prototype
+- image-gen
+- image-edit
+- visual-qa
+required_tools:
+- read
+- write
+- bash
+compatibility:
+  min_core_version: 0.1.0

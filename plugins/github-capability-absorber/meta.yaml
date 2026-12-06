@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: github-capability-absorber
+version: 1.0.2
+origin: native
+base_sha256: sha256:1f1a0ca9dab03f8c235178c76ac86bfe7ba6a617c3f8110773a27dd54f7eb4cd
+audit:
+  status: pending
+  auditor: ''
+  audited_at: ''
+  static_scan_version: ''
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

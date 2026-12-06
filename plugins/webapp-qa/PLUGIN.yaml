@@ -1,0 +1,31 @@
+schema_version: 2
+id: webapp-qa
+name: Web 应用端到端验收
+version: 1.0.0
+category: engineering
+tags:
+- coding
+- fullstack
+- ui-craft
+- qa
+- refactor
+- webapp-qa
+license: MIT
+authors:
+- astmora-official
+description: 对 Web 应用执行端到端启动、接口探活、页面渲染与关键交互自检，防止“编译过但页面挂”。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- edit
+- apply_patch
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: true
+compatibility:
+  min_core_version: 0.1.0

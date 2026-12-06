@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: office-toolkit
+version: 1.0.0
+origin: native
+base_sha256: sha256:876cc7bf0320a21c9c49fcc791fe1b31710810305b32f7d30217ad041c09b8e3
+audit:
+  status: pending
+  auditor: ''
+  audited_at: ''
+  static_scan_version: ''
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

@@ -1,0 +1,29 @@
+schema_version: 2
+id: diff-auditor
+name: 代码安全与 Diff 审查
+version: 1.0.2
+category: engineering
+tags:
+- code-review
+- diff-audit
+- diff-auditor
+- security
+license: MIT
+authors:
+- astmora-official
+description: 针对代码 Diff 进行安全缺陷、并发隐患与破坏性变更审查，输出结构化评审结论。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+permissions:
+  filesystem_write: none
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0
+evals:
+  suite: evals/suite.yaml
+  min_pass_rate: 0.85

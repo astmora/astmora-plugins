@@ -1,0 +1,27 @@
+schema_version: 2
+id: brief-compare
+name: 多方案对比决策
+version: 1.0.0
+category: data
+tags:
+- research
+- web-search
+- doc-extract
+- fact-check
+- brief-compare
+license: MIT
+authors:
+- astmora-official
+description: 在主会话将多方案/竞品/技术选型压缩为结论先行的对比矩阵与拍板建议。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

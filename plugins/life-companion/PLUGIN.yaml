@@ -1,0 +1,31 @@
+schema_version: 2
+id: life-companion
+name: 日常贴身生活陪伴
+version: 1.0.0
+category: life
+tags:
+- companion
+- schedule
+- android
+- cross-device
+- life-companion
+license: MIT
+authors:
+- astmora-official
+description: 在主会话提供温暖自然的日常陪伴、情绪接住、生活记忆沉淀与轻建议。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- memory_recall
+- memory_write
+- schedule
+- bash
+- credential
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

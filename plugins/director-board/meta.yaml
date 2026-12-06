@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: director-board
+version: 1.0.0
+origin: native
+base_sha256: sha256:9385c46e2c059374e70002ba93d98cd94ca78ad6f193e7f59e4b9d208757d8a6
+audit:
+  status: passed
+  auditor: intelligence-hub
+  audited_at: '2026-11-27T13:20:00Z'
+  static_scan_version: '1.0'
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

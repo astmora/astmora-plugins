@@ -1,0 +1,44 @@
+schema_version: 2
+id: coding
+name: 编程与全栈工程包
+version: 1.0.0
+category: engineering
+tags:
+- coding
+- fullstack
+- ui-craft
+- qa
+- refactor
+license: MIT
+authors:
+- astmora-official
+description: 全栈软件研发、需求拆解、架构设计、排障重构与自动化测试闭环（支持原生 API 与 ACP 外部编码代理）。
+main_plugins:
+- product-spec
+- arch-plan
+- code-lookup
+fork_plugins:
+- feature-dev
+- ui-craft
+- fix-bug
+- refactor
+- test-verify
+- webapp-qa
+requires_plugins:
+- product-spec
+- arch-plan
+- code-lookup
+- feature-dev
+- ui-craft
+- fix-bug
+- refactor
+- test-verify
+- webapp-qa
+required_tools:
+- read
+- write
+- edit
+- apply_patch
+- bash
+compatibility:
+  min_core_version: 0.1.0

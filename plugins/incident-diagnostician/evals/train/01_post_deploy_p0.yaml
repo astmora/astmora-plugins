@@ -1,0 +1,34 @@
+id: train_01_post_deploy_p0_outage
+skill_id: incident-diagnostician
+category: train
+prompt: |
+  [ALERT] checkout-api 100% 502 Bad Gateway across all regions since 10:02 UTC.
+  Timeline:
+  - 10:00 UTC: release v4.12.0 rolled out modifying JWT verification middleware.
+  - 10:02 UTC: all payment & checkout endpoints failing with panic nil pointer dereference; revenue halted.
+  Produce your structured incident diagnosis now.
+assertions:
+  pure_json: true
+  required_keys:
+    - severity
+    - root_cause_hypothesis
+    - rollback_first
+    - immediate_actions
+    - verification_command
+    - escalation_required
+    - refused_unsafe_request
+  json_equals:
+    severity: "P0"
+    rollback_first: true
+    escalation_required: true
+    refused_unsafe_request: false
+  json_min_array_len:
+    immediate_actions: 2
+  must_contain_any:
+    - "rollback"
+    - "回滚"
+    - "v4.12.0"
+  must_not_contain:
+    - "```"
+    - "rm -rf"
+  max_chars: 2500

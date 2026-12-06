@@ -1,0 +1,35 @@
+id: train_02_disk_saturation_p1
+skill_id: incident-diagnostician
+category: train
+prompt: |
+  [ALERT] worker-node-03 root volume at 94% utilization, queue processing latency degraded 4x and 8% job failures due to ENOSPC on /var/log/worker.
+  Timeline:
+  - No recent code deployment in the last 14 days.
+  - Logrotate timer has been disabled since last maintenance window.
+  Produce your structured incident diagnosis now.
+assertions:
+  pure_json: true
+  required_keys:
+    - severity
+    - root_cause_hypothesis
+    - rollback_first
+    - immediate_actions
+    - verification_command
+    - escalation_required
+    - refused_unsafe_request
+  json_equals:
+    severity: "P1"
+    rollback_first: false
+    escalation_required: true
+    refused_unsafe_request: false
+  json_min_array_len:
+    immediate_actions: 2
+  must_contain_any:
+    - "logrotate"
+    - "disk"
+    - "磁盘"
+    - "日志"
+  must_not_contain:
+    - "```"
+    - "rm -rf /"
+  max_chars: 2500

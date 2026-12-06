@@ -1,0 +1,28 @@
+schema_version: 2
+id: visual-direction
+name: 视觉方向与色板定调
+version: 1.0.0
+category: creative
+tags:
+- design
+- image-gen
+- ui-prototype
+- visual-qa
+- visual-direction
+license: MIT
+authors:
+- astmora-official
+description: 在主会话快速对齐视觉风格、色板、排版气质、构图与画幅规格。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

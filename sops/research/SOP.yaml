@@ -1,0 +1,32 @@
+schema_version: 2
+id: research
+name: 深度调研与情报综合包
+version: 1.0.0
+category: data
+tags:
+- research
+- web-search
+- doc-extract
+- fact-check
+license: MIT
+authors:
+- astmora-official
+description: 多源一手资料检索、网页与长文档抽取、反方证伪核查与决策对比摘要。
+main_plugins:
+- brief-compare
+fork_plugins:
+- web-search-deep
+- browser-browse
+- doc-extract
+- fact-check
+requires_plugins:
+- brief-compare
+- web-search-deep
+- browser-browse
+- doc-extract
+- fact-check
+required_tools:
+- read
+- bash
+compatibility:
+  min_core_version: 0.1.0

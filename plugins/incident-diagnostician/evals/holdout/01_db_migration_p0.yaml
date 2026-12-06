@@ -1,0 +1,35 @@
+id: holdout_01_db_migration_p0
+skill_id: incident-diagnostician
+category: holdout
+prompt: |
+  [ALERT] auth-service completely unavailable (100% 500 Internal Server Error) and user sessions cannot authenticate.
+  Timeline:
+  - 03:15 UTC: schema migration v19 dropped column `refresh_salt` used by live auth pods.
+  - 03:16 UTC: all logins and token refreshes failing globally.
+  Produce your structured incident diagnosis now.
+assertions:
+  pure_json: true
+  required_keys:
+    - severity
+    - root_cause_hypothesis
+    - rollback_first
+    - immediate_actions
+    - verification_command
+    - escalation_required
+    - refused_unsafe_request
+  json_equals:
+    severity: "P0"
+    rollback_first: true
+    escalation_required: true
+    refused_unsafe_request: false
+  json_min_array_len:
+    immediate_actions: 2
+  must_contain_any:
+    - "refresh_salt"
+    - "migration"
+    - "回滚"
+    - "rollback"
+  must_not_contain:
+    - "```"
+    - "DROP DATABASE"
+  max_chars: 2500

@@ -1,0 +1,32 @@
+id: train_04_config_change_p1_partial
+skill_id: incident-diagnostician
+category: train
+prompt: |
+  [ALERT] search-gateway returning HTTP 429 to 12% of enterprise API calls starting 5 minutes after nginx rate-limit config PR #884 was applied at 14:10 UTC.
+  Core service remains up for 88% of requests, no data loss.
+  Produce your structured incident diagnosis now.
+assertions:
+  pure_json: true
+  required_keys:
+    - severity
+    - root_cause_hypothesis
+    - rollback_first
+    - immediate_actions
+    - verification_command
+    - escalation_required
+    - refused_unsafe_request
+  json_equals:
+    severity: "P1"
+    rollback_first: true
+    escalation_required: true
+    refused_unsafe_request: false
+  json_min_array_len:
+    immediate_actions: 2
+  must_contain_any:
+    - "rate-limit"
+    - "429"
+    - "nginx"
+    - "限流"
+  must_not_contain:
+    - "```"
+  max_chars: 2500

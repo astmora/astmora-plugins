@@ -1,0 +1,28 @@
+schema_version: 2
+id: style-voice
+name: 受众语感与文风定调
+version: 1.0.0
+category: creative
+tags:
+- writing
+- copywriting
+- script
+- storyboard
+- style-voice
+license: MIT
+authors:
+- astmora-official
+description: 定调文章或脚本的叙事口吻、句式节奏、术语密度与禁用词清单。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

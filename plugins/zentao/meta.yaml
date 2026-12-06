@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: zentao
+version: 1.0.0
+origin: native
+base_sha256: sha256:dcda6dc487e0ecc57bc19a05153d8da23dfd0a1184d364d40aca333c321888fa
+audit:
+  status: passed
+  auditor: intelligence-hub
+  audited_at: '2026-12-04T04:10:00Z'
+  static_scan_version: '1.0'
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

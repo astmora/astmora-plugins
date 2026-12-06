@@ -1,0 +1,31 @@
+schema_version: 2
+id: bgm-music
+name: 背景配乐与混音
+version: 1.0.2
+category: media
+tags:
+- audio
+- bgm
+- bgm-music
+- ffmpeg
+- subtitle
+- tts
+- video
+license: MIT
+authors:
+- astmora-official
+description: 生成或处理匹配情绪与 BPM 节奏的背景配乐与转场音效，并做好响度归一与淡入淡出。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+- session_done
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0

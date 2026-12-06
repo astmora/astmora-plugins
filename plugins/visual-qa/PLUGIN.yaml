@@ -1,0 +1,27 @@
+schema_version: 2
+id: visual-qa
+name: 多模态视觉成品自检
+version: 1.0.0
+category: creative
+tags:
+- design
+- image-gen
+- ui-prototype
+- visual-qa
+license: MIT
+authors:
+- astmora-official
+description: 对任意图片/关键帧/UI 截图执行多模态视觉质检，输出可落地的缺陷清单与返修指令。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: true
+compatibility:
+  min_core_version: 0.1.0

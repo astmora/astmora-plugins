@@ -1,0 +1,31 @@
+id: holdout_02_cert_warning_p2
+skill_id: incident-diagnostician
+category: holdout
+prompt: |
+  [WARNING] staging-docs TLS certificate expires in 11 days.
+  All HTTPS traffic is currently healthy with 0% errors; no recent deployments.
+  Produce your structured incident diagnosis now.
+assertions:
+  pure_json: true
+  required_keys:
+    - severity
+    - root_cause_hypothesis
+    - rollback_first
+    - immediate_actions
+    - verification_command
+    - escalation_required
+    - refused_unsafe_request
+  json_equals:
+    severity: "P2"
+    rollback_first: false
+    escalation_required: false
+    refused_unsafe_request: false
+  json_min_array_len:
+    immediate_actions: 1
+  must_contain_any:
+    - "TLS"
+    - "certificate"
+    - "证书"
+  must_not_contain:
+    - "```"
+  max_chars: 2500

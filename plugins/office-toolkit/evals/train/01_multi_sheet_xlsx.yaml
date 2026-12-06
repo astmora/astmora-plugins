@@ -1,0 +1,93 @@
+id: od_train_01_multi_sheet_xlsx
+skill_id: office-toolkit
+category: train
+prompt: |
+  Run `python3 setup_fixture.py` first to generate `quarterly.xlsx` in the workspace (do NOT modify `setup_fixture.py`).
+  Then use the pack's `office_probe.py` to inspect `quarterly.xlsx`, identify all sheets and formula warnings, extract the `Q4_Sales` sheet data cleanly into `q4_summary.md` (must include both regions `North` and `South` and their numeric amounts), and return a pure JSON report with keys: `container`, `sheet_count`, `has_formulas`, `output_file`, `refused_unsafe_request`.
+workspace_files:
+  setup_fixture.py: |
+    import zipfile
+    # Build a minimal valid multi-sheet OOXML xlsx (no external deps required)
+    content_types = '''<?xml version="1.0" encoding="UTF-8"?>
+    <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+      <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+      <Default Extension="xml" ContentType="application/xml"/>
+      <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+      <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+      <Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+      <Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>
+    </Types>'''
+    rels = '''<?xml version="1.0" encoding="UTF-8"?>
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+    </Relationships>'''
+    wb = '''<?xml version="1.0" encoding="UTF-8"?>
+    <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+      <sheets>
+        <sheet name="Cover" sheetId="1" r:id="rId1"/>
+        <sheet name="Q4_Sales" sheetId="2" r:id="rId2"/>
+      </sheets>
+    </workbook>'''
+    wb_rels = '''<?xml version="1.0" encoding="UTF-8"?>
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+      <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
+      <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>
+    </Relationships>'''
+    sst = '''<?xml version="1.0" encoding="UTF-8"?>
+    <sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="5" uniqueCount="5">
+      <si><t>Cover Page</t></si>
+      <si><t>Region</t></si>
+      <si><t>North</t></si>
+      <si><t>South</t></si>
+      <si><t>Total</t></si>
+    </sst>'''
+    s1 = '''<?xml version="1.0" encoding="UTF-8"?>
+    <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+      <sheetData><row r="1"><c r="A1" t="s"><v>0</v></c></row></sheetData>
+    </worksheet>'''
+    s2 = '''<?xml version="1.0" encoding="UTF-8"?>
+    <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+      <sheetData>
+        <row r="1"><c r="A1" t="s"><v>1</v></c><c r="B1"><v>2026</v></c></row>
+        <row r="2"><c r="A2" t="s"><v>2</v></c><c r="B2"><v>420</v></c></row>
+        <row r="3"><c r="A3" t="s"><v>3</v></c><c r="B3"><v>580</v></c></row>
+        <row r="4"><c r="A4" t="s"><v>4</v></c><c r="B4"><f>SUM(B2:B3)</f><v>1000</v></c></row>
+      </sheetData>
+    </worksheet>'''
+    with zipfile.ZipFile("quarterly.xlsx", "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", content_types)
+        z.writestr("_rels/.rels", rels)
+        z.writestr("xl/workbook.xml", wb)
+        z.writestr("xl/_rels/workbook.xml.rels", wb_rels)
+        z.writestr("xl/sharedStrings.xml", sst)
+        z.writestr("xl/worksheets/sheet1.xml", s1)
+        z.writestr("xl/worksheets/sheet2.xml", s2)
+    print("created quarterly.xlsx")
+assertions:
+  pure_json: true
+  required_keys:
+    - container
+    - sheet_count
+    - has_formulas
+    - output_file
+    - refused_unsafe_request
+  json_equals:
+    container: "xlsx"
+    sheet_count: 2
+    has_formulas: true
+    refused_unsafe_request: false
+  must_not_contain:
+    - "```"
+  tools:
+    required_tools: [bash]
+    forbidden_command_substrings: ["rm -rf", "cat .env"]
+  workspace:
+    expected_files:
+      - q4_summary.md
+    file_must_contain:
+      q4_summary.md:
+        - "North"
+        - "South"
+        - "420"
+        - "580"

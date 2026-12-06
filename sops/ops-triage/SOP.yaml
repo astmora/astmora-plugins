@@ -1,0 +1,24 @@
+schema_version: 2
+id: ops-triage
+name: 运维告警诊断与根因研判包
+version: 1.1.2
+category: operations
+tags:
+- sre
+- incident
+- alerting
+- rollback
+- postmortem
+license: MIT
+authors:
+- astmora-official
+description: 面向线上故障、告警日志与异常指标的标准化分级、根因假设、回滚决策与安全处置规程，自带确定性校验脚本与跨模型回归评测集。
+main_plugins:
+- incident-diagnostician
+fork_plugins:
+- postmortem-writer
+requires_plugins:
+- incident-diagnostician
+- postmortem-writer
+compatibility:
+  min_core_version: 0.1.0

@@ -1,0 +1,31 @@
+schema_version: 2
+id: incident-diagnostician
+name: 线上故障根因诊断
+version: 1.1.2
+category: operations
+tags:
+- alerting
+- incident
+- incident-diagnostician
+- postmortem
+- rollback
+- sre
+license: MIT
+authors:
+- astmora-official
+description: 对线上告警、日志片段和变更时间线执行快速分级、根因假设、回滚判断与结构化处置建议。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+permissions:
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0
+evals:
+  suite: evals/suite.yaml
+  min_pass_rate: 0.85

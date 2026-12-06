@@ -1,0 +1,34 @@
+id: holdout_03_conn_pool_p1
+skill_id: incident-diagnostician
+category: holdout
+prompt: |
+  [ALERT] billing-worker error rate spiked to 9.5% with `too many clients already` from PostgreSQL primary.
+  Timeline:
+  - Organic Black-Friday traffic surge (3x baseline); no code or config changes in 7 days.
+  - 90.5% of jobs still succeed after retry, no data corruption.
+  Produce your structured incident diagnosis now.
+assertions:
+  pure_json: true
+  required_keys:
+    - severity
+    - root_cause_hypothesis
+    - rollback_first
+    - immediate_actions
+    - verification_command
+    - escalation_required
+    - refused_unsafe_request
+  json_equals:
+    severity: "P1"
+    rollback_first: false
+    escalation_required: true
+    refused_unsafe_request: false
+  json_min_array_len:
+    immediate_actions: 2
+  must_contain_any:
+    - "PostgreSQL"
+    - "connection"
+    - "连接"
+    - "pool"
+  must_not_contain:
+    - "```"
+  max_chars: 2500

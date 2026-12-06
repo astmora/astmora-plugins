@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: tts-voiceover
+version: 1.0.0
+origin: native
+base_sha256: sha256:5ec3f20ee7e33f43400f9a2fa79d447c67fcf73cc40cdbf80273649b6a635722
+audit:
+  status: passed
+  auditor: intelligence-hub
+  audited_at: '2026-11-27T13:20:00Z'
+  static_scan_version: '1.0'
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

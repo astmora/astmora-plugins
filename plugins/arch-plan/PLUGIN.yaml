@@ -1,0 +1,31 @@
+schema_version: 2
+id: arch-plan
+name: 架构设计与拆解
+version: 1.0.0
+category: engineering
+tags:
+- coding
+- fullstack
+- ui-craft
+- qa
+- refactor
+- arch-plan
+license: MIT
+authors:
+- astmora-official
+description: 在主会话拆解实现方案、模块边界、并行/串行 Fork 窗口计划与验证路径。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- edit
+- apply_patch
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

@@ -1,0 +1,28 @@
+schema_version: 2
+id: director-board
+name: 视频导演分镜统筹
+version: 1.0.2
+category: media
+tags:
+- audio
+- bgm
+- director-board
+- ffmpeg
+- subtitle
+- tts
+- video
+license: MIT
+authors:
+- astmora-official
+description: 在主会话统筹导演分镜表、素材轨并行调度、成本/时长控制与成片最终审阅。
+capabilities:
+- prompt
+required_tools:
+- read
+- session_open
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0

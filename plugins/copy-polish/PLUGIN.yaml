@@ -1,0 +1,28 @@
+schema_version: 2
+id: copy-polish
+name: 文案精修与祛 AI 味
+version: 1.0.0
+category: creative
+tags:
+- writing
+- copywriting
+- script
+- storyboard
+- copy-polish
+license: MIT
+authors:
+- astmora-official
+description: 多遍精修与祛 AI 味：删冗词、换具体动词、压紧节奏并保真事实。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: true
+compatibility:
+  min_core_version: 0.1.0

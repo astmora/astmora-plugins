@@ -1,0 +1,31 @@
+schema_version: 2
+id: fix-bug
+name: 缺陷定位与精准修复
+version: 1.0.0
+category: engineering
+tags:
+- coding
+- fullstack
+- ui-craft
+- qa
+- refactor
+- fix-bug
+license: MIT
+authors:
+- astmora-official
+description: 系统化排障修复：先复现与定位根因，再最小修复并补回归测试，杜绝盲猜试错。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- edit
+- apply_patch
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

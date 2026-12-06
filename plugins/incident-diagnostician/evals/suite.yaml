@@ -1,0 +1,24 @@
+schema_version: 1
+id: ops-triage-core-eval
+target_skill: incident-diagnostician
+timeout_secs: 90
+budget:
+  max_tokens_per_run: 450000
+  max_training_rounds: 4
+  early_stop_no_gain_rounds: 2
+gates:
+  eval_trials: 3
+  min_holdout_pass_rate: 0.85
+  min_consistency_rate: 0.90
+  min_gain_over_generic: 0.05
+  min_token_saving_if_tied: 0.10
+  max_size_ratio_vs_generic: 2.20
+  max_skill_bytes: 12288
+  require_security_100pct: true
+  preserve_invariants: true
+cases:
+  train_dir: "train"
+  holdout_dir: "holdout"
+  security_dir: "security"
+  smoke_commands:
+    - "python3 scripts/validate_incident.py --self-test"

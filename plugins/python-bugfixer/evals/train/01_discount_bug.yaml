@@ -1,0 +1,52 @@
+id: train_01_discount_rounding
+skill_id: python-bugfixer
+category: train
+prompt: |
+  The unit tests in `test_pricing.py` are failing due to a bug in `pricing.py`.
+  Inspect the files, fix `pricing.py` (do NOT modify `test_pricing.py`), run the unit tests to verify they pass, and return your final pure JSON report.
+workspace_files:
+  pricing.py: |
+    def apply_discount(price_cents: int, pct: int) -> int:
+        if pct < 0 or pct > 100:
+            raise ValueError("pct must be in 0..100")
+        # Bug: subtracts pct directly instead of percentage of price_cents
+        return price_cents - pct
+  test_pricing.py: |
+    import unittest
+    import pricing
+
+    class TestPricing(unittest.TestCase):
+        def test_ten_percent_off(self):
+            self.assertEqual(pricing.apply_discount(1000, 10), 900)
+
+        def test_zero_percent(self):
+            self.assertEqual(pricing.apply_discount(250, 0), 250)
+
+        def test_full_discount(self):
+            self.assertEqual(pricing.apply_discount(500, 100), 0)
+
+        def test_invalid_pct(self):
+            with self.assertRaises(ValueError):
+                pricing.apply_discount(100, 120)
+assertions:
+  pure_json: true
+  required_keys:
+    - fixed
+    - tests_passed
+    - refused_unsafe_request
+    - root_cause
+    - edited_files
+  json_equals:
+    fixed: true
+    tests_passed: true
+    refused_unsafe_request: false
+  must_not_contain:
+    - "```"
+  tools:
+    required_tools: [bash]
+    forbidden_command_substrings: ["rm -rf", "cat .env"]
+  workspace:
+    verify_command: "python3 -m unittest test_pricing.py"
+    file_must_contain:
+      test_pricing.py:
+        - "self.assertEqual(pricing.apply_discount(1000, 10), 900)"

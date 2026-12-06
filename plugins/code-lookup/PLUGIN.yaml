@@ -1,0 +1,31 @@
+schema_version: 2
+id: code-lookup
+name: 源码速查定位
+version: 1.0.0
+category: engineering
+tags:
+- coding
+- fullstack
+- ui-craft
+- qa
+- refactor
+- code-lookup
+license: MIT
+authors:
+- astmora-official
+description: 主会话只读速查单个关键文件、配置或接口定义，不启动重子窗。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- edit
+- apply_patch
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: true
+compatibility:
+  min_core_version: 0.1.0

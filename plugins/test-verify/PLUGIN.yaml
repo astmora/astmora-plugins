@@ -1,0 +1,31 @@
+schema_version: 2
+id: test-verify
+name: 自动化测试与实测验收
+version: 1.0.0
+category: engineering
+tags:
+- coding
+- fullstack
+- ui-craft
+- qa
+- refactor
+- test-verify
+license: MIT
+authors:
+- astmora-official
+description: 运行构建、类型检查、单元测试与集成检查，产出客观可核验的验证报告。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- edit
+- apply_patch
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

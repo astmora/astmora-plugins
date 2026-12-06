@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: python-bugfixer
+version: 1.1.1
+origin: native
+base_sha256: sha256:08e83c30ec4ceb10213525f2d49e451d9e47b82352f8115b0d487c63bb1f7f6f
+audit:
+  status: passed
+  auditor: intelligence-hub
+  audited_at: 2026-11-27 15:05:00+00:00
+  static_scan_version: '1.0'
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

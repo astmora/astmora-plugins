@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: ffmpeg-assemble
+version: 1.0.1
+origin: native
+base_sha256: sha256:96f408621812352abf4cfde9580cd43b7d3e5be6ebb63658f8b39efce1c6104d
+audit:
+  status: passed
+  auditor: intelligence-hub
+  audited_at: '2026-11-27T13:20:00Z'
+  static_scan_version: '1.0'
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

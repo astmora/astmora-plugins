@@ -1,0 +1,33 @@
+schema_version: 2
+id: writing
+name: 专业写作与内容编剧包
+version: 1.0.0
+category: creative
+tags:
+- writing
+- copywriting
+- script
+- storyboard
+license: MIT
+authors:
+- astmora-official
+description: 选题定纲、受众语感定调、深度长文起草、短视频/短剧剧本分镜与祛 AI 味精修。
+main_plugins:
+- topic-outline
+- style-voice
+fork_plugins:
+- longform-draft
+- script-storyboard
+- copy-polish
+requires_plugins:
+- topic-outline
+- style-voice
+- longform-draft
+- script-storyboard
+- copy-polish
+required_tools:
+- read
+- write
+- bash
+compatibility:
+  min_core_version: 0.1.0

@@ -1,0 +1,33 @@
+schema_version: 2
+id: media-production
+name: 视频制作与音画配乐包
+version: 1.0.2
+category: media
+tags:
+- video
+- ffmpeg
+- audio
+- subtitle
+- tts
+- bgm
+license: MIT
+authors:
+- astmora-official
+description: 导演分镜把控、配音与配乐混音、视频片段生成、SRT 字幕精准打轴与 FFmpeg 自动化成片质检。
+main_plugins:
+- director-board
+fork_plugins:
+- tts-voiceover
+- bgm-music
+- video-gen
+- subtitle-sync
+- ffmpeg-assemble
+requires_plugins:
+- director-board
+- tts-voiceover
+- bgm-music
+- video-gen
+- subtitle-sync
+- ffmpeg-assemble
+compatibility:
+  min_core_version: 0.1.0

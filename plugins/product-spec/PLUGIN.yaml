@@ -1,0 +1,31 @@
+schema_version: 2
+id: product-spec
+name: 产品需求规格拆解
+version: 1.0.0
+category: engineering
+tags:
+- coding
+- fullstack
+- ui-craft
+- qa
+- refactor
+- product-spec
+license: MIT
+authors:
+- astmora-official
+description: 在主会话快速收敛模糊需求，明确目标、非目标、边界条件与客观验收标准。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- edit
+- apply_patch
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

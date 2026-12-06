@@ -1,0 +1,28 @@
+schema_version: 2
+id: image-edit
+name: 图像局部精修编辑
+version: 1.0.0
+category: creative
+tags:
+- design
+- image-gen
+- ui-prototype
+- visual-qa
+- image-edit
+license: MIT
+authors:
+- astmora-official
+description: 对已有图片执行确定性裁剪、缩放、加边距/排版合成或调用局部重绘引擎精修。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

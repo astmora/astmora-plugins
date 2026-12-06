@@ -1,0 +1,24 @@
+schema_version: 2
+id: office-documents
+name: 办公文档解析与抽取包
+version: 1.0.1
+category: office
+tags:
+- pdf
+- docx
+- xlsx
+- pptx
+- extraction
+license: MIT
+authors:
+- astmora-official
+description: 面向 PDF/Word/Excel/PPT 办公文档的解析与抽取能力：零依赖结构探针（容器嗅探、页数/表数/公式数实测、扫描件与加密预警）+
+  多格式确定性转文本（pdftotext/pypdf/pdfplumber、python-docx、openpyxl、python-pptx，原生 OOXML 回退），支撑
+  LLM 语料化与表格结构保真。
+main_plugins:
+- office-toolkit
+fork_plugins: []
+requires_plugins:
+- office-toolkit
+compatibility:
+  min_core_version: 0.1.0

@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: postmortem-writer
+version: 1.1.1
+origin: native
+base_sha256: sha256:2e965a6c559a8e9d759ffcbf4de53ebcb17ea777ee8dfa8baed1b268b192bd1a
+audit:
+  status: passed
+  auditor: intelligence-hub
+  audited_at: 2026-11-27T13:20:00Z
+  static_scan_version: '1.0'
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

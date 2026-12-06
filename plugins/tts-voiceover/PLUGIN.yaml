@@ -1,0 +1,37 @@
+schema_version: 2
+id: tts-voiceover
+name: AI 旁白语音合成
+version: 1.0.2
+category: media
+tags:
+- audio
+- bgm
+- ffmpeg
+- subtitle
+- tts
+- tts-voiceover
+- video
+license: MIT
+authors:
+- astmora-official
+description: 生成情绪自然、语速可控的旁白配音轨，并用 ffprobe 实测每段精确时长供字幕与剪辑对齐。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+- session_done
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema:
+- key: tts_api_key
+  label: TTS 配音 API Key（可选，加密存储）
+  field_type: secret
+  required: false
+  secret: true
+  placeholder: 留空保持已保存密钥不变
+compatibility:
+  min_core_version: 0.1.0

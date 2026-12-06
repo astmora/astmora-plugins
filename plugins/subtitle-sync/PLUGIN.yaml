@@ -1,0 +1,32 @@
+schema_version: 2
+id: subtitle-sync
+name: SRT 字幕精准打轴
+version: 1.0.2
+category: media
+tags:
+- audio
+- bgm
+- ffmpeg
+- subtitle
+- subtitle-sync
+- tts
+- video
+license: MIT
+authors:
+- astmora-official
+description: 基于真实配音时长或 ASR 时间戳生成精准、断句自然、长度安全的 SRT/ASS 字幕文件。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+- session_done
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0

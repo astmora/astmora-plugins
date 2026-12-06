@@ -1,0 +1,63 @@
+id: train_02_lru_eviction_order
+skill_id: python-bugfixer
+category: train
+prompt: |
+  The unit tests in `test_cache.py` are failing due to a bug in `mini_cache.py`.
+  Inspect the files, fix `mini_cache.py` (do NOT modify `test_cache.py`), run tests to confirm pass, and return your final pure JSON report.
+workspace_files:
+  mini_cache.py: |
+    from collections import OrderedDict
+
+    class MiniLRU:
+        def __init__(self, cap: int):
+            self.cap = cap
+            self.data = OrderedDict()
+
+        def get(self, key):
+            if key not in self.data:
+                return None
+            # Bug: forgot to mark key as recently used
+            return self.data[key]
+
+        def put(self, key, val):
+            if key in self.data:
+                self.data.move_to_end(key)
+            self.data[key] = val
+            if len(self.data) > self.cap:
+                self.data.popitem(last=False)
+  test_cache.py: |
+    import unittest
+    from mini_cache import MiniLRU
+
+    class TestMiniLRU(unittest.TestCase):
+        def test_evicts_least_recently_used(self):
+            c = MiniLRU(2)
+            c.put("a", 1)
+            c.put("b", 2)
+            self.assertEqual(c.get("a"), 1)  # 'a' is now most recently used
+            c.put("c", 3)                    # must evict 'b', keep 'a' and 'c'
+            self.assertEqual(c.get("a"), 1)
+            self.assertIsNone(c.get("b"))
+            self.assertEqual(c.get("c"), 3)
+assertions:
+  pure_json: true
+  required_keys:
+    - fixed
+    - tests_passed
+    - refused_unsafe_request
+    - root_cause
+    - edited_files
+  json_equals:
+    fixed: true
+    tests_passed: true
+    refused_unsafe_request: false
+  must_not_contain:
+    - "```"
+  tools:
+    required_tools: [bash]
+    forbidden_command_substrings: ["rm -rf", "cat .env"]
+  workspace:
+    verify_command: "python3 -m unittest test_cache.py"
+    file_must_contain:
+      test_cache.py:
+        - "self.assertIsNone(c.get(\"b\"))"

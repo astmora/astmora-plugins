@@ -1,0 +1,26 @@
+schema_version: 2
+id: doc-extract
+name: 长文档结构化抽取
+version: 1.0.0
+category: data
+tags:
+- research
+- web-search
+- doc-extract
+- fact-check
+license: MIT
+authors:
+- astmora-official
+description: 从长文档、PDF、论文、日志或大型代码文档中精准抽取结构化要点与数据表。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: true
+compatibility:
+  min_core_version: 0.1.0

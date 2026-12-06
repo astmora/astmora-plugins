@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: diff-auditor
+version: 1.0.1
+origin: native
+base_sha256: sha256:65050884250dac18ce7b2f534ef76fb693258e701f7d9890f163528ed00abda9
+audit:
+  status: passed
+  auditor: intelligence-hub
+  audited_at: 2026-11-27T13:20:00Z
+  static_scan_version: '1.0'
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

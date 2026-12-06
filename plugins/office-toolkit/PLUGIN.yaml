@@ -1,0 +1,33 @@
+schema_version: 2
+id: office-toolkit
+name: 办公文档解析工具
+version: 1.0.1
+category: office
+tags:
+- docx
+- extraction
+- office-toolkit
+- pdf
+- pptx
+- xlsx
+license: MIT
+authors:
+- astmora-official
+description: 办公文档工具选型判断与抽取执行：先用零依赖探针问清文件真实结构，再按探针结论选对工具（pdfplumber / openpyxl / python-docx
+  / python-pptx / markitdown / LibreOffice），规避扫描件空抽、公式值丢失、表格塌行、多表取错等高频坑位。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0
+evals:
+  suite: evals/suite.yaml
+  min_pass_rate: 0.85

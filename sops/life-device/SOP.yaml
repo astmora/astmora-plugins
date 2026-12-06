@@ -1,0 +1,36 @@
+schema_version: 2
+id: life-device
+name: 生活管家与手机跨端操控包
+version: 1.0.0
+category: life
+tags:
+- companion
+- schedule
+- android
+- cross-device
+license: MIT
+authors:
+- astmora-official
+description: 温暖贴身生活陪伴、日程与自主闹钟提醒、多端设备快检、Android 手机操控与生活多源比价决策。
+main_plugins:
+- life-companion
+- schedule-reminder
+- device-quick
+fork_plugins:
+- phone-autopilot
+- life-compare
+requires_plugins:
+- life-companion
+- schedule-reminder
+- device-quick
+- phone-autopilot
+- life-compare
+required_tools:
+- read
+- memory_recall
+- memory_write
+- schedule
+- bash
+- credential
+compatibility:
+  min_core_version: 0.1.0

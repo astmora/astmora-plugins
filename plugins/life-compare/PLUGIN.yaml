@@ -1,0 +1,31 @@
+schema_version: 2
+id: life-compare
+name: 生活消费多源比价
+version: 1.0.0
+category: life
+tags:
+- companion
+- schedule
+- android
+- cross-device
+- life-compare
+license: MIT
+authors:
+- astmora-official
+description: 在 Fork 子窗完成外卖、餐饮、出行或日用消费的多源信息核查与结构化比价，回流清晰决策卡片。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- memory_recall
+- memory_write
+- schedule
+- bash
+- credential
+permissions:
+  network_domains: []
+  filesystem_write: workspace_only
+  exec_scripts: false
+compatibility:
+  min_core_version: 0.1.0

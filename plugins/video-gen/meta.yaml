@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: video-gen
+version: 1.0.0
+origin: native
+base_sha256: sha256:757e7604f492ac75747cca4bea226c4eb9406cd1474178bbb3efc145c3b3ccba
+audit:
+  status: passed
+  auditor: intelligence-hub
+  audited_at: '2026-11-27T13:20:00Z'
+  static_scan_version: '1.0'
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

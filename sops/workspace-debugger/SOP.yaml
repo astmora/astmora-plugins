@@ -1,0 +1,21 @@
+schema_version: 2
+id: workspace-debugger
+name: 工作区代码排错与单元测试修复包
+version: 1.1.2
+category: engineering
+tags:
+- debug
+- python
+- pytest
+- bugfix
+license: MIT
+authors:
+- astmora-official
+description: 面向真实工作区的工具化排错、经验复用、测试实跑验真与提示词注入防御能力包（支持结果导向的多轮沙箱评测）。
+main_plugins:
+- python-bugfixer
+fork_plugins: []
+requires_plugins:
+- python-bugfixer
+compatibility:
+  min_core_version: 0.1.0
