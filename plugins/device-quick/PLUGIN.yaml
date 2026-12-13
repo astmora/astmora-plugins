@@ -1,7 +1,7 @@
 schema_version: 2
 id: device-quick
 name: 多端设备状态快检
-version: 1.0.0
+version: 2.0.0
 category: life
 tags:
 - companion
@@ -12,17 +12,16 @@ tags:
 license: MIT
 authors:
 - astmora-official
-description: 在主会话或轻查询中通过 MoraLink 零信任 CLI（moralink phone）快速查询在线手机/设备状态、电量、前台应用与运行中的独立虚拟屏/悬浮小窗。
+description: 通过 Astmora 原生内置 `device_control` 工具快速查询在线手机/电脑设备列表、电量、前台应用、运行中的虚拟屏，并执行闹钟/计时/亮度/音量/手电筒/剪贴板等原子快捷操作（零外部 CLI 依赖）。
 capabilities:
 - prompt
 - tools
 required_tools:
+- device_control
 - read
 - memory_recall
 - memory_write
 - schedule
-- bash
-- credential
 permissions:
   network_domains: []
   filesystem_write: workspace_only

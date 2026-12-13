@@ -3,8 +3,8 @@
   "repo_name": "astmora-plugins",
   "tap_name": "official",
   "repo_url": "https://github.com/astmora/astmora-plugins",
-  "generated_at": "2026-12-06T05:26:44Z",
-  "git_commit": "f5fe95808ee01efbb1fec07340dc9045e0eb0306",
+  "generated_at": "2026-12-13T15:23:49Z",
+  "git_commit": "9e4620eb133d49880832114a4169ae91a8c67bc2",
   "publisher_pubkey": null,
   "signature": null,
   "categories": {
@@ -81,6 +81,7 @@
       "label": "研发与工程",
       "plugins": [
         "arch-plan",
+        "astmora-pm",
         "code-lookup",
         "diff-auditor",
         "feature-dev",
@@ -143,6 +144,22 @@
       "blueprints": [
         "capability-scout"
       ]
+    },
+    "product": {
+      "label": "product",
+      "plugins": [
+        "astmora-studio"
+      ],
+      "sops": [],
+      "blueprints": []
+    },
+    "ops": {
+      "label": "ops",
+      "plugins": [
+        "ops-studio"
+      ],
+      "sops": [],
+      "blueprints": []
     }
   },
   "plugins": {
@@ -178,6 +195,150 @@
           "git_tag": "plugins/arch-plan/v1.0.0",
           "path": "plugins/arch-plan",
           "tree_sha256": "sha256:fd404eb4ab68f87753781c20141f10399c676dad6269d14fa7a7620a95223c1e",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "astmora-pm": {
+      "name": "Astmora 项目管理",
+      "latest": "1.0.0",
+      "category": "engineering",
+      "tags": [
+        "pm",
+        "project",
+        "kanban",
+        "gantt",
+        "milestone",
+        "qa",
+        "engineering"
+      ],
+      "description": "官方统一 AI 协同项目管理系统插件：提供多项目研发看板、列表、甘特时间线、里程碑、QA 测试用例、统计分析、12 个 MCP 工具与智能体双向任务派发回调。由 Astmora 通用插件运行时自动托管。",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "ui",
+        "tools",
+        "prompt"
+      ],
+      "required_tools": [
+        "read"
+      ],
+      "config_schema": [
+        {
+          "key": "bin_path",
+          "label": "可执行文件路径（可选）",
+          "field_type": "text",
+          "required": false,
+          "secret": false,
+          "placeholder": "留空自动从 PATH 或本机编译目录查找 astmora-pm",
+          "help": "若 astmora-pm 二进制不在 PATH 中，可填写其绝对路径"
+        },
+        {
+          "key": "default_agent",
+          "label": "默认派发智能体 ID",
+          "field_type": "text",
+          "required": false,
+          "secret": false,
+          "default_value": "intelligence-hub",
+          "placeholder": "intelligence-hub",
+          "help": "在项目管理界面点击「派发给 Agent」时默认目标智能体"
+        },
+        {
+          "key": "seed_demo",
+          "label": "空库时初始化演示项目数据",
+          "field_type": "boolean",
+          "required": false,
+          "secret": false,
+          "default_value": true,
+          "help": "首次启动且数据库无项目时自动生成示例研发项目"
+        },
+        {
+          "key": "event_secret",
+          "label": "双向事件签名密钥（可选，加密存入 Vault）",
+          "field_type": "secret",
+          "required": false,
+          "secret": true,
+          "placeholder": "留空则不启用 HMAC 验签"
+        }
+      ],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/astmora-pm/v1.0.0",
+          "path": "plugins/astmora-pm",
+          "tree_sha256": "sha256:ff4e1c611c8311032ffe48bd97a6a7f095de9efce5b4cece1105b6c0ca6c24fe",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
+    "astmora-studio": {
+      "name": "项目管理 Studio",
+      "latest": "2.1.1",
+      "category": "product",
+      "tags": [
+        "pm",
+        "project",
+        "studio",
+        "prd",
+        "canvas",
+        "kanban",
+        "sprint",
+        "qa",
+        "apifox"
+      ],
+      "description": "纯本地全流程产研项目管理工作台（零依赖 Node.js + SQLite WAL/FTS5，免编译、免装库、一键安装即用）：集成项目总览、需求收件箱、结构化 PRD 审批、交互活原型画布 Canvas、多视图工作项看板/表格/日历/甘特、Cycles 冲刺燃尽图、API 集合与 Mock 网关、4 层 QA 与自动化测试以及 41 个 MCP 工具，100% 跟随 Astmora 明暗主题。",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "ui",
+        "tools",
+        "prompt"
+      ],
+      "required_tools": [
+        "read"
+      ],
+      "config_schema": [
+        {
+          "key": "seed_demo",
+          "label": "空库时初始化示范项目",
+          "field_type": "boolean",
+          "required": false,
+          "secret": false,
+          "default_value": false,
+          "help": "首次安装且本地数据库为空时是否自动生成示例项目（默认关闭，保持空白工作台）"
+        },
+        {
+          "key": "nav_title",
+          "label": "导航显示名称",
+          "field_type": "text",
+          "required": false,
+          "secret": false,
+          "default_value": "项目管理",
+          "placeholder": "留空默认显示「项目管理」"
+        },
+        {
+          "key": "nav_show_in_sidebar",
+          "label": "显示在左侧导航栏",
+          "field_type": "boolean",
+          "required": false,
+          "secret": false,
+          "default_value": true
+        },
+        {
+          "key": "nav_app_chrome",
+          "label": "纯净应用模式（默认隐藏顶部地址栏）",
+          "field_type": "boolean",
+          "required": false,
+          "secret": false,
+          "default_value": true
+        }
+      ],
+      "has_adapter": false,
+      "versions": {
+        "2.1.1": {
+          "git_tag": "plugins/astmora-studio/v2.1.1",
+          "path": "plugins/astmora-studio",
+          "tree_sha256": "sha256:13d17fa44ca82a51f393351aa597e8827562919f4e6e54e012d717d80561806e",
           "min_core_version": "0.1.0",
           "trained_targets": []
         }
@@ -358,7 +519,7 @@
     },
     "device-quick": {
       "name": "多端设备状态快检",
-      "latest": "1.0.0",
+      "latest": "2.0.0",
       "category": "life",
       "tags": [
         "companion",
@@ -367,27 +528,26 @@
         "cross-device",
         "device-quick"
       ],
-      "description": "在主会话或轻查询中通过 MoraLink 零信任 CLI（moralink phone）快速查询在线手机/设备状态、电量、前台应用与运行中的独立虚拟屏/悬浮小窗。",
+      "description": "通过 Astmora 原生内置 `device_control` 工具快速查询在线手机/电脑设备列表、电量、前台应用、运行中的虚拟屏，并执行闹钟/计时/亮度/音量/手电筒/剪贴板等原子快捷操作（零外部 CLI 依赖）。",
       "license": "MIT",
       "capabilities": [
         "prompt",
         "tools"
       ],
       "required_tools": [
+        "device_control",
         "read",
         "memory_recall",
         "memory_write",
-        "schedule",
-        "bash",
-        "credential"
+        "schedule"
       ],
       "config_schema": [],
       "has_adapter": false,
       "versions": {
-        "1.0.0": {
-          "git_tag": "plugins/device-quick/v1.0.0",
+        "2.0.0": {
+          "git_tag": "plugins/device-quick/v2.0.0",
           "path": "plugins/device-quick",
-          "tree_sha256": "sha256:7c33a3f309d22509528bdad912df54debf814ad5d908cd181adb3f6f042892ed",
+          "tree_sha256": "sha256:8087f07a7f108f248ab9f28e9287c27ba5b3885022648c402de89a8a00a13663",
           "min_core_version": "0.1.0",
           "trained_targets": []
         }
@@ -949,9 +1109,48 @@
         }
       }
     },
+    "ops-studio": {
+      "name": "运维工作台 (SSH · SQL · Redis · ES)",
+      "latest": "1.1.1",
+      "category": "ops",
+      "tags": [
+        "ops",
+        "ssh",
+        "sftp",
+        "database",
+        "mysql",
+        "postgres",
+        "sqlite",
+        "redis",
+        "elasticsearch",
+        "sql",
+        "vault"
+      ],
+      "description": "MoraLink 专业级一体化运维与数据工作台（单文件 JS，免编译、免安装依赖）：同屏集成 SSH 交互终端/SFTP/集群批量运维、MySQL/PostgreSQL/SQLite、Redis 与 Elasticsearch，100% 跟随 Astmora 明暗与品牌主题，支持分组与彩色标签筛选、SOCKS5 代理与 SSH 跳板机穿透，全部凭据加密托管在 Astmora 凭证库（Vault）。",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "ui",
+        "tools",
+        "prompt"
+      ],
+      "required_tools": [
+        "read"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.1.1": {
+          "git_tag": "plugins/ops-studio/v1.1.1",
+          "path": "plugins/ops-studio",
+          "tree_sha256": "sha256:1c5465b53de32c95dc28339ba9642a2f3f34cf0fee78881c308fd1a257918728",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
     "phone-autopilot": {
-      "name": "手机跨端自动操控",
-      "latest": "1.0.0",
+      "name": "手机与跨端设备自动操控",
+      "latest": "2.0.0",
       "category": "life",
       "tags": [
         "companion",
@@ -960,27 +1159,26 @@
         "cross-device",
         "phone-autopilot"
       ],
-      "description": "在隔离 Fork 子窗通过 MoraLink 零信任控制面 CLI（moralink phone）操控 Android 手机，优先使用免 Root 独立虚拟屏 + 手机悬浮小窗（PiP）与可视化手势动效，支持端侧 ML Kit OCR + 无障碍 UI 树对齐与 60fps 人工接管。",
+      "description": "通过 Astmora 原生内置 `device_control` 工具操控在线 Android 手机与跨端桌面（零外部 CLI 依赖），优先使用免 Root 独立平行虚拟屏，支持端侧 ML Kit OCR + 无障碍 UI 树对齐、批量动作与人类实时接管。",
       "license": "MIT",
       "capabilities": [
         "prompt",
         "tools"
       ],
       "required_tools": [
+        "device_control",
         "read",
         "memory_recall",
         "memory_write",
-        "schedule",
-        "bash",
-        "credential"
+        "schedule"
       ],
       "config_schema": [],
       "has_adapter": false,
       "versions": {
-        "1.0.0": {
-          "git_tag": "plugins/phone-autopilot/v1.0.0",
+        "2.0.0": {
+          "git_tag": "plugins/phone-autopilot/v2.0.0",
           "path": "plugins/phone-autopilot",
-          "tree_sha256": "sha256:824b9827f7893878e3ec2dbc5bec57a4331b81e7c2d753b118aca825e990b4c8",
+          "tree_sha256": "sha256:0caf3c290849dcb43c7aab61b9f27d614b990e61dbb8eddf9d05932b46caf7a9",
           "min_core_version": "0.1.0",
           "trained_targets": []
         }
@@ -1864,7 +2062,7 @@
         "1.0.0": {
           "git_tag": "sops/life-device/v1.0.0",
           "path": "sops/life-device",
-          "tree_sha256": "sha256:93cd7026935f08f91b5010e985bc81a01670521ea9ae994c1c8dc68b202d10a4"
+          "tree_sha256": "sha256:01569dd284efeb537eb21b9f8fac8bc40f868c38dc147a1535cfde539f75e190"
         }
       }
     },

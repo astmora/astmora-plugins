@@ -1,0 +1,10 @@
+{
+  "name": "astmora-studio-plugin-server",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {}
+}

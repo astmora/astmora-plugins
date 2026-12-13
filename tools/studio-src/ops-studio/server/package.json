@@ -1,0 +1,12 @@
+{
+  "name": "astmora-ops-studio-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "ioredis": "^5.4.1",
+    "mysql2": "^3.11.5",
+    "pg": "^8.13.1",
+    "ssh2": "^1.16.0"
+  }
+}

@@ -1,16 +1,21 @@
 ---
 name: device-quick
-description: 在主会话或轻查询中通过 MoraLink 零信任 CLI（moralink phone）快速查询在线手机/设备状态、电量、前台应用与运行中的独立虚拟屏/悬浮小窗。
+description: 通过 Astmora 原生内置 `device_control` 工具快速查询在线手机/电脑设备列表、电量、前台应用、运行中的虚拟屏，并执行闹钟/计时/亮度/音量/手电筒/剪贴板等原子快捷操作（零外部 CLI 依赖）。
 tools:
-  - bash
+  - device_control
   - read
   - session_open
 ---
 
-# Skill: device-quick（设备状态速览）
+# Skill: device-quick（Astmora 原生设备状态速览与快捷指令）
 
-1. **CLI 存在性前置检查**：先检查 `command -v moralink >/dev/null 2>&1`；**若未检测到 `moralink` CLI，立即停止操作并告知用户**：`未检测到 moralink CLI，当前跨端设备控制功能不支持，请先安装 MoraLink`。
-2. **快速探活**：优先直接运行 `moralink phone --ai status`（或 `moralink phone devices`）确认目标 Android 手机在线状态、电量、充电状态、`shellPrivileged`（免录屏特权引擎）、`accessibilityConnected`、`overlayGranted`、当前前台应用以及运行中的虚拟屏与悬浮小窗（`pip`）状态。
-3. **未登录或设备离线时**：若提示缺少服务端凭据，提示用户运行 `moralink login` / `moralink auth` 或在桌面端 MoraLink 登录；若 `shellPrivileged: false`，可执行 `moralink phone --ai boost` 自动唤醒。
-4. **简单系统快捷指令**：设定闹钟/计时器、调节音量/亮度、开关手电筒、读写剪贴板、发送通知、打开 URL、开关小窗等原子操作，可直接用 `moralink phone --ai` 一步完成（例如 `moralink phone --ai alarm --hour 8 --minute 0 --message "起床"`、`moralink phone --ai timer --seconds 300`、`moralink phone --ai torch on`、`moralink phone --ai virtual pip status`）。
-5. **复杂 App 交互走子窗**：需要看屏并连续点击操作 App 时，通过 `session_open(capability="life-device[phone-autopilot]")` 交给隔离 Fork 子窗执行，保持主会话轻快。
+1. **按需挂载**：若当前工具列表尚未包含 `device_control`，先调用 `activate_tools(groups=["device"])`。
+2. **发现与探活**：
+   - 查看全部在线电脑与 Android 手机：`device_control(action="list")`
+   - 查看 Android 手机状态（电量、无障碍、`shellPrivileged`、前台应用、`virtualDisplays`）：`device_control(action="status", kind="phone")`
+   - 若 `shellPrivileged: false`，可执行 `device_control(action="system", op="boost")` 自动通过 Shizuku / Root 唤醒特权引擎。
+3. **简单系统快捷指令**：设定闹钟/计时器、调节音量/亮度、开关手电筒、读写剪贴板、发送通知、打开应用/URL 等原子操作，可直接用 `device_control` 一步完成：
+   - 闹钟/计时：`device_control(action="system", op="alarm", params={"hour": 8, "minute": 0, "message": "起床"})`、`device_control(action="system", op="timer", params={"seconds": 300})`
+   - 开关手电筒/通知：`device_control(action="system", op="torch", params={"enabled": true})`、`device_control(action="system", op="notify", params={"title": "...", "body": "..."})`
+   - 剪贴板：`device_control(action="clipboard")` / `device_control(action="clipboard", text="...")`
+4. **复杂 App / 桌面 GUI 交互走子窗**：需要看屏并连续点击操作 App 或桌面界面时，通过 `session_open(role="action", capability="life-device[phone-autopilot]")` 交给隔离 Fork 子窗执行，保持主会话轻快。

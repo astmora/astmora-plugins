@@ -26,6 +26,7 @@ requires_plugins:
 - phone-autopilot
 - life-compare
 required_tools:
+- device_control
 - read
 - memory_recall
 - memory_write
