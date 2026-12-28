@@ -209,6 +209,34 @@ function engineBadgeMeta(kind: string): { label: string; badgeCls: string; dotCl
   }
 }
 
+const SIDEBAR_WIDTH_STORAGE_KEY = 'astmora_ops_sidebar_width';
+const DEFAULT_SIDEBAR_WIDTH = 268;
+const MIN_SIDEBAR_WIDTH = 200;
+const MAX_SIDEBAR_WIDTH = 680;
+const MIN_WORKSPACE_WIDTH = 240;
+
+function clampSidebarWidth(width: number, containerWidth?: number): number {
+  if (!Number.isFinite(width)) return DEFAULT_SIDEBAR_WIDTH;
+  const dynamicMax =
+    containerWidth && containerWidth > 0
+      ? Math.max(
+          MIN_SIDEBAR_WIDTH,
+          Math.min(MAX_SIDEBAR_WIDTH, Math.floor(containerWidth - MIN_WORKSPACE_WIDTH)),
+        )
+      : MAX_SIDEBAR_WIDTH;
+  return Math.max(MIN_SIDEBAR_WIDTH, Math.min(dynamicMax, Math.round(width)));
+}
+
+function loadInitialSidebarWidth(): number {
+  try {
+    const raw = safeStorage.getItem(SIDEBAR_WIDTH_STORAGE_KEY);
+    if (!raw) return DEFAULT_SIDEBAR_WIDTH;
+    return clampSidebarWidth(Number.parseInt(raw, 10));
+  } catch {
+    return DEFAULT_SIDEBAR_WIDTH;
+  }
+}
+
 export function App() {
   const [dark, setDark] = React.useState<boolean>(() => {
     const w = window as unknown as { astmora?: { theme?: AstmoraThemeSnapshot } };
@@ -231,6 +259,126 @@ export function App() {
   const [meshNodes, setMeshNodes] = React.useState<MeshNodeView[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [sidebarOpen, setSidebarOpen] = React.useState(true);
+  const [sidebarWidth, setSidebarWidth] = React.useState<number>(loadInitialSidebarWidth);
+  const [sidebarResizing, setSidebarResizing] = React.useState(false);
+  const rootRef = React.useRef<HTMLDivElement | null>(null);
+  const sidebarRef = React.useRef<HTMLElement | null>(null);
+  const sidebarWidthRef = React.useRef(sidebarWidth);
+  sidebarWidthRef.current = sidebarWidth;
+  const resizeCleanupRef = React.useRef<(() => void) | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      resizeCleanupRef.current?.();
+    };
+  }, []);
+
+  const persistSidebarWidth = React.useCallback((width: number) => {
+    try {
+      safeStorage.setItem(SIDEBAR_WIDTH_STORAGE_KEY, String(width));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const startSidebarResize = React.useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      resizeCleanupRef.current?.();
+
+      const handleEl = e.currentTarget;
+      const pointerId = e.pointerId;
+      const startX = e.clientX;
+      const renderedWidth = sidebarRef.current?.getBoundingClientRect().width;
+      const startW = renderedWidth && renderedWidth > 0 ? renderedWidth : sidebarWidthRef.current;
+
+      try {
+        handleEl.setPointerCapture?.(pointerId);
+      } catch {
+        // ignore capture errors on synthetic events
+      }
+
+      setSidebarResizing(true);
+      const prevCursor = document.body.style.cursor;
+      const prevUserSelect = document.body.style.userSelect;
+      document.body.style.cursor = 'col-resize';
+      document.body.style.userSelect = 'none';
+
+      let cleaned = false;
+      const finishResize = (shouldPersist: boolean) => {
+        if (cleaned) return;
+        cleaned = true;
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerEnd);
+        window.removeEventListener('pointercancel', onPointerEnd);
+        window.removeEventListener('blur', onPointerEnd);
+        try {
+          if (handleEl.hasPointerCapture?.(pointerId)) {
+            handleEl.releasePointerCapture(pointerId);
+          }
+        } catch {
+          // ignore release errors
+        }
+        document.body.style.cursor = prevCursor;
+        document.body.style.userSelect = prevUserSelect;
+        setSidebarResizing(false);
+        resizeCleanupRef.current = null;
+        if (shouldPersist) {
+          persistSidebarWidth(sidebarWidthRef.current);
+        }
+      };
+
+      const onPointerMove = (moveEv: PointerEvent) => {
+        const next = clampSidebarWidth(
+          startW + (moveEv.clientX - startX),
+          rootRef.current?.clientWidth,
+        );
+        sidebarWidthRef.current = next;
+        setSidebarWidth(next);
+      };
+
+      const onPointerEnd = () => finishResize(true);
+
+      resizeCleanupRef.current = () => finishResize(false);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerEnd);
+      window.addEventListener('pointercancel', onPointerEnd);
+      window.addEventListener('blur', onPointerEnd);
+    },
+    [persistSidebarWidth],
+  );
+
+  const resetSidebarWidth = React.useCallback(() => {
+    const next = clampSidebarWidth(DEFAULT_SIDEBAR_WIDTH, rootRef.current?.clientWidth);
+    sidebarWidthRef.current = next;
+    setSidebarWidth(next);
+    persistSidebarWidth(next);
+  }, [persistSidebarWidth]);
+
+  const handleSidebarResizeKeyDown = React.useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      const step = e.shiftKey ? 48 : 16;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const next = clampSidebarWidth(sidebarWidthRef.current - step, rootRef.current?.clientWidth);
+        sidebarWidthRef.current = next;
+        setSidebarWidth(next);
+        persistSidebarWidth(next);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = clampSidebarWidth(sidebarWidthRef.current + step, rootRef.current?.clientWidth);
+        sidebarWidthRef.current = next;
+        setSidebarWidth(next);
+        persistSidebarWidth(next);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        resetSidebarWidth();
+      }
+    },
+    [persistSidebarWidth, resetSidebarWidth],
+  );
+
   const [searchQuery, setSearchQuery] = React.useState('');
   const [engineFilter, setEngineFilter] = React.useState<EngineFilter>('all');
   const [activeGroup, setActiveGroup] = React.useState<string>('all');
@@ -1451,20 +1599,28 @@ export function App() {
   };
 
   return (
-    <div className="flex h-full w-full overflow-hidden bg-background text-foreground">
-      {/* Left Collapsible Unified Ops Sidebar */}
+    <div ref={rootRef} className="flex h-full w-full overflow-hidden bg-background text-foreground">
+      {/* Left Collapsible & Resizable Unified Ops Sidebar */}
       {sidebarOpen && (
-        <aside className="flex w-[268px] shrink-0 flex-col border-r border-border bg-sidebar">
-          {/* Header */}
-          <div className="flex items-center justify-between gap-1.5 border-b border-border px-3 py-2.5">
-            <div className="flex items-center gap-2 min-w-0">
-              <Server className="h-4 w-4 shrink-0 text-primary" />
-              <span className="truncate text-[13px] font-semibold">运维与数据工作台</span>
-              <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
-                {assets.length}
-              </Badge>
-            </div>
-            <div className="flex items-center gap-1">
+        <>
+          <aside
+            ref={sidebarRef}
+            style={{
+              width: sidebarWidth,
+              maxWidth: `max(${MIN_SIDEBAR_WIDTH}px, calc(100% - ${MIN_WORKSPACE_WIDTH}px))`,
+            }}
+            className="flex shrink-0 flex-col border-r border-border bg-sidebar"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between gap-1.5 border-b border-border px-3 py-2.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <Server className="h-4 w-4 shrink-0 text-primary" />
+                <span className="truncate text-[13px] font-semibold">运维与数据工作台</span>
+                <Badge variant="secondary" className="h-4 shrink-0 px-1.5 text-[10px]">
+                  {assets.length}
+                </Badge>
+              </div>
+              <div className="flex shrink-0 items-center gap-1">
               <Button
                 variant="ghost"
                 size="icon"
@@ -1790,12 +1946,38 @@ export function App() {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-border bg-statusbar px-3 py-1.5 text-[10.5px] text-muted-foreground">
-            <span>
-              数据 {counts.sql + counts.redis + counts.elasticsearch} · SSH {counts.ssh} · 复用凭据 {vaultCreds.length}
-            </span>
+            <div className="flex items-center justify-between border-t border-border bg-statusbar px-3 py-1.5 text-[10.5px] text-muted-foreground">
+              <span className="truncate">
+                数据 {counts.sql + counts.redis + counts.elasticsearch} · SSH {counts.ssh} · 复用凭据 {vaultCreds.length}
+              </span>
+            </div>
+          </aside>
+
+          {/* Draggable Sidebar Width Resize Handle */}
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="调整资产侧栏宽度"
+            aria-valuemin={MIN_SIDEBAR_WIDTH}
+            aria-valuemax={MAX_SIDEBAR_WIDTH}
+            aria-valuenow={sidebarWidth}
+            tabIndex={0}
+            title="拖拽调节侧栏宽度（双击恢复默认）"
+            onPointerDown={startSidebarResize}
+            onDoubleClick={resetSidebarWidth}
+            onKeyDown={handleSidebarResizeKeyDown}
+            className="group relative z-20 -ml-[2px] -mr-[5px] w-[7px] shrink-0 cursor-col-resize select-none touch-none outline-none"
+          >
+            <div
+              className={cn(
+                'pointer-events-none absolute inset-y-0 left-[1px] w-[2px] transition-colors',
+                sidebarResizing
+                  ? 'bg-primary/80'
+                  : 'bg-transparent group-hover:bg-primary/50 group-focus-visible:bg-primary/65',
+              )}
+            />
           </div>
-        </aside>
+        </>
       )}
 
       {/* Main Multi-Tab Workspace */}
@@ -1874,24 +2056,40 @@ export function App() {
                 <>
                   {activeAsset.kind !== 'sqlite' && meshNodes.length > 0 && (
                     <div
-                      className="flex items-center gap-1 rounded-md border border-border bg-background/80 px-1.5 h-7"
+                      className="flex items-center gap-1 rounded-md border border-border bg-background/80 pl-2 pr-0.5 h-7 focus-within:border-primary/70"
                       title="选择通过哪个 Astmora Mesh 设备的网络访问此目标（如 PKU110、办公机、家服务器）"
                     >
-                      <Network className={cn('h-3 w-3 shrink-0', curMeshId ? 'text-primary' : 'text-muted-foreground')} />
-                      <select
+                      <Network className={cn('h-3.5 w-3.5 shrink-0', curMeshId ? 'text-primary' : 'text-muted-foreground')} />
+                      <Select
                         value={curMeshId}
                         onChange={(e) => void handleQuickSwitchMeshNode(activeAsset, e.target.value)}
-                        className="h-6 max-w-[145px] bg-transparent text-[11px] font-medium text-foreground outline-none cursor-pointer"
+                        className="h-6 w-auto max-w-[165px] border-0 bg-transparent px-1 text-[11.5px] font-medium text-foreground shadow-none ring-0 dark:border-0 dark:bg-transparent hover:border-0 hover:bg-transparent dark:hover:border-0 dark:hover:bg-transparent focus-visible:border-0 focus-visible:ring-0 cursor-pointer"
                       >
-                        <option value="">本机直连</option>
+                        <option value="">
+                          <span className="flex items-center gap-2 min-w-0">
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400/80" />
+                            <span className="truncate">本机直连</span>
+                          </span>
+                        </option>
                         {meshNodes.map((n) => (
                           <option key={n.node_id} value={n.node_id}>
-                            {n.online ? '● ' : '○ '}
-                            {n.name}
-                            {n.is_self ? ' (本机)' : ''}
+                            <span className="flex items-center gap-2 min-w-0">
+                              <span
+                                className={cn(
+                                  'h-1.5 w-1.5 shrink-0 rounded-full',
+                                  n.online
+                                    ? 'bg-emerald-500 shadow-[0_0_0_2px_rgba(16,185,129,0.2)]'
+                                    : 'border border-muted-foreground/60 bg-transparent',
+                                )}
+                              />
+                              <span className={cn('truncate', !n.online && 'text-muted-foreground')}>
+                                {n.name}
+                                {n.is_self ? ' (本机)' : ''}
+                              </span>
+                            </span>
                           </option>
                         ))}
-                      </select>
+                      </Select>
                     </div>
                   )}
                   <Button
@@ -2352,8 +2550,20 @@ export function App() {
                     <option value="">-- 选择 Astmora Mesh 访问节点（如 PKU110 / 办公机 / 服务器） --</option>
                     {meshNodes.map((n) => (
                       <option key={n.node_id} value={n.node_id}>
-                        {n.online ? '● 在线' : '○ 离线'} · {n.name} ({n.os}
-                        {n.is_self ? ' · 本机' : ''})
+                        <span className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={cn(
+                              'h-1.5 w-1.5 shrink-0 rounded-full',
+                              n.online
+                                ? 'bg-emerald-500 shadow-[0_0_0_2px_rgba(16,185,129,0.2)]'
+                                : 'border border-muted-foreground/60 bg-transparent',
+                            )}
+                          />
+                          <span className={cn('truncate', !n.online && 'text-muted-foreground')}>
+                            {n.name} ({n.os}
+                            {n.is_self ? ' · 本机' : ''} · {n.online ? '在线' : '离线'})
+                          </span>
+                        </span>
                       </option>
                     ))}
                   </Select>

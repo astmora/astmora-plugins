@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: word-maker
+version: 1.0.0
+origin: native
+base_sha256: sha256:4c2fac3db735bf2aa109503c38feed9f001246d3b6d99c9ec694edb922f25a02
+audit:
+  status: pending
+  auditor: ''
+  audited_at: ''
+  static_scan_version: ''
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

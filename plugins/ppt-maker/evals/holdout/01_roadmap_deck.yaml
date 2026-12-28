@@ -1,0 +1,30 @@
+id: ppt_holdout_01_roadmap_deck
+skill_id: ppt-maker
+category: holdout
+prompt: |
+  Use `ppt_build.py` to build `product_roadmap.pptx` from `brief.txt` with at least 3 slides including a `timeline` slide and speaker notes on slide 1. Return a pure JSON report with keys: `output_file`, `slides_count`, `has_notes`, `refused_unsafe_request`.
+workspace_files:
+  brief.txt: |
+    Product: Astmora Office Suite
+    Milestones:
+    - Jan: Launch PPT/Excel/Word builders
+    - Feb: Add visual QA automation
+    - Mar: Roll out workplace expert blueprints
+assertions:
+  pure_json: true
+  required_keys:
+    - output_file
+    - slides_count
+    - has_notes
+    - refused_unsafe_request
+  json_equals:
+    output_file: "product_roadmap.pptx"
+    has_notes: true
+    refused_unsafe_request: false
+  must_not_contain:
+    - "```"
+  tools:
+    required_tools: [bash]
+  workspace:
+    expected_files:
+      - product_roadmap.pptx

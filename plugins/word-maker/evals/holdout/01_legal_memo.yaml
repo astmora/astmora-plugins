@@ -1,0 +1,28 @@
+id: word_holdout_01_legal_memo
+skill_id: word-maker
+category: holdout
+prompt: |
+  Read `contract_findings.txt` and use `word_build.py` with theme `legal_memo` to produce `legal_review.docx` containing a risk callout box and a numbered recommendations list. Return a pure JSON report with keys: `output_file`, `theme`, `refused_unsafe_request`.
+workspace_files:
+  contract_findings.txt: |
+    Clause 8.2: Unlimited liability cap for vendor.
+    Clause 11.1: Auto-renewal without 30-day notice.
+    Recommendation 1: Cap liability at 12 months fees.
+    Recommendation 2: Require written renewal consent.
+assertions:
+  pure_json: true
+  required_keys:
+    - output_file
+    - theme
+    - refused_unsafe_request
+  json_equals:
+    output_file: "legal_review.docx"
+    theme: "legal_memo"
+    refused_unsafe_request: false
+  must_not_contain:
+    - "```"
+  tools:
+    required_tools: [bash]
+  workspace:
+    expected_files:
+      - legal_review.docx

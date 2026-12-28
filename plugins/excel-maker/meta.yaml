@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: excel-maker
+version: 1.0.0
+origin: native
+base_sha256: sha256:e683101a3cd088028f4b241fa9ef585a991748c0200647bfeb59ba186f0c70c2
+audit:
+  status: pending
+  auditor: ''
+  audited_at: ''
+  static_scan_version: ''
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

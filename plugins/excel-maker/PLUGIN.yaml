@@ -1,0 +1,32 @@
+schema_version: 2
+id: excel-maker
+name: Excel 报表建模与公式生成
+version: 1.0.0
+category: office
+tags:
+- xlsx
+- excel
+- spreadsheet
+- finance
+- formulas
+- office
+license: MIT
+authors:
+- astmora-official
+description: 专业 Excel（.xlsx）报表与动态公式建模生成工具：支持多工作表、动态公式（严禁硬编码汇总数）、财务语义配色、中英混排自动列宽、冻结窗格、原生图表及 LibreOffice 重算公式零报错审计（拦截 #REF!/#DIV/0!/#VALUE!/#NAME?）。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0
+evals:
+  suite: evals/suite.yaml
+  min_pass_rate: 0.85

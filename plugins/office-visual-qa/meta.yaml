@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: office-visual-qa
+version: 1.0.0
+origin: native
+base_sha256: sha256:2a1b7e1db4c7622682d7ef8226495e8199520bde0dbcee19fe482c379e0977fb
+audit:
+  status: pending
+  auditor: ''
+  audited_at: ''
+  static_scan_version: ''
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

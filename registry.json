@@ -3,21 +3,30 @@
   "repo_name": "astmora-plugins",
   "tap_name": "official",
   "repo_url": "https://github.com/astmora/astmora-plugins",
-  "generated_at": "2026-12-13T15:23:49Z",
-  "git_commit": "9e4620eb133d49880832114a4169ae91a8c67bc2",
+  "generated_at": "2026-12-28T07:23:35Z",
+  "git_commit": "f885bda2d6f2f2129f19fb9484fd911779f3f606",
   "publisher_pubkey": null,
   "signature": null,
   "categories": {
     "office": {
       "label": "办公与文档",
       "plugins": [
-        "office-toolkit"
+        "excel-maker",
+        "office-toolkit",
+        "office-visual-qa",
+        "ppt-maker",
+        "word-maker"
       ],
       "sops": [
         "office-documents"
       ],
       "blueprints": [
-        "office-specialist"
+        "finance-analyst",
+        "hr-partner",
+        "legal-reviewer",
+        "office-specialist",
+        "ops-growth-specialist",
+        "ppt-designer"
       ]
     },
     "media": {
@@ -123,6 +132,7 @@
         "device-quick",
         "life-companion",
         "life-compare",
+        "mijia-home",
         "phone-autopilot",
         "schedule-reminder"
       ],
@@ -166,6 +176,7 @@
     "arch-plan": {
       "name": "架构设计与拆解",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "coding",
@@ -203,6 +214,7 @@
     "astmora-pm": {
       "name": "Astmora 项目管理",
       "latest": "1.0.0",
+      "kind": "app",
       "category": "engineering",
       "tags": [
         "pm",
@@ -266,15 +278,17 @@
         "1.0.0": {
           "git_tag": "plugins/astmora-pm/v1.0.0",
           "path": "plugins/astmora-pm",
-          "tree_sha256": "sha256:ff4e1c611c8311032ffe48bd97a6a7f095de9efce5b4cece1105b6c0ca6c24fe",
+          "tree_sha256": "sha256:05f0a5df3cb024f4d8e523276806cb2be6d28c2830c0cd91ee44e05027f864f1",
           "min_core_version": "0.1.0",
           "trained_targets": []
         }
-      }
+      },
+      "icon": "folder-kanban"
     },
     "astmora-studio": {
       "name": "项目管理 Studio",
       "latest": "2.1.1",
+      "kind": "app",
       "category": "product",
       "tags": [
         "pm",
@@ -338,15 +352,17 @@
         "2.1.1": {
           "git_tag": "plugins/astmora-studio/v2.1.1",
           "path": "plugins/astmora-studio",
-          "tree_sha256": "sha256:13d17fa44ca82a51f393351aa597e8827562919f4e6e54e012d717d80561806e",
+          "tree_sha256": "sha256:ccc1e050a2697f7617c1b22a2367689060ba3fa1394544ca3a88d6d3cf0ee74c",
           "min_core_version": "0.1.0",
           "trained_targets": []
         }
-      }
+      },
+      "icon": "folder-kanban"
     },
     "bgm-music": {
       "name": "背景配乐与混音",
       "latest": "1.0.2",
+      "kind": "skill",
       "category": "media",
       "tags": [
         "audio",
@@ -383,6 +399,7 @@
     "brief-compare": {
       "name": "多方案对比决策",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "data",
       "tags": [
         "research",
@@ -416,6 +433,7 @@
     "browser-browse": {
       "name": "动态网页抓取浏览",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "data",
       "tags": [
         "research",
@@ -449,6 +467,7 @@
     "code-lookup": {
       "name": "源码速查定位",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "coding",
@@ -486,6 +505,7 @@
     "copy-polish": {
       "name": "文案精修与祛 AI 味",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "creative",
       "tags": [
         "writing",
@@ -520,6 +540,7 @@
     "device-quick": {
       "name": "多端设备状态快检",
       "latest": "2.0.0",
+      "kind": "skill",
       "category": "life",
       "tags": [
         "companion",
@@ -556,6 +577,7 @@
     "diff-auditor": {
       "name": "代码安全与 Diff 审查",
       "latest": "1.0.2",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "code-review",
@@ -611,6 +633,7 @@
     "director-board": {
       "name": "视频导演分镜统筹",
       "latest": "1.0.2",
+      "kind": "skill",
       "category": "media",
       "tags": [
         "audio",
@@ -645,6 +668,7 @@
     "doc-extract": {
       "name": "长文档结构化抽取",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "data",
       "tags": [
         "research",
@@ -674,9 +698,46 @@
         }
       }
     },
+    "excel-maker": {
+      "name": "Excel 报表建模与公式生成",
+      "latest": "1.0.0",
+      "kind": "skill",
+      "category": "office",
+      "tags": [
+        "xlsx",
+        "excel",
+        "spreadsheet",
+        "finance",
+        "formulas",
+        "office"
+      ],
+      "description": "专业 Excel（.xlsx）报表与动态公式建模生成工具：支持多工作表、动态公式（严禁硬编码汇总数）、财务语义配色、中英混排自动列宽、冻结窗格、原生图表及 LibreOffice 重算公式零报错审计（拦截",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/excel-maker/v1.0.0",
+          "path": "plugins/excel-maker",
+          "tree_sha256": "sha256:f99b31ad0537938353ea9ba00a64b62c38bf87c8fcd6dadf7b26cd99ff2d4a5d",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
     "fact-check": {
       "name": "反方证伪与信源核查",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "data",
       "tags": [
         "research",
@@ -709,6 +770,7 @@
     "feature-dev": {
       "name": "全栈功能开发实现",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "coding",
@@ -746,6 +808,7 @@
     "ffmpeg-assemble": {
       "name": "FFmpeg 成片剪辑质检",
       "latest": "1.0.2",
+      "kind": "skill",
       "category": "media",
       "tags": [
         "audio",
@@ -783,6 +846,7 @@
     "fix-bug": {
       "name": "缺陷定位与精准修复",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "coding",
@@ -820,6 +884,7 @@
     "github-capability-absorber": {
       "name": "GitHub 开源能力吸收",
       "latest": "1.1.0",
+      "kind": "skill",
       "category": "meta",
       "tags": [
         "capability-forge",
@@ -856,6 +921,7 @@
     "image-edit": {
       "name": "图像局部精修编辑",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "creative",
       "tags": [
         "design",
@@ -890,6 +956,7 @@
     "image-gen": {
       "name": "AI 视觉绘图生成",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "creative",
       "tags": [
         "design",
@@ -923,6 +990,7 @@
     "incident-diagnostician": {
       "name": "线上故障根因诊断",
       "latest": "1.1.2",
+      "kind": "skill",
       "category": "operations",
       "tags": [
         "alerting",
@@ -969,6 +1037,7 @@
     "life-companion": {
       "name": "日常贴身生活陪伴",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "life",
       "tags": [
         "companion",
@@ -1006,6 +1075,7 @@
     "life-compare": {
       "name": "生活消费多源比价",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "life",
       "tags": [
         "companion",
@@ -1043,6 +1113,7 @@
     "longform-draft": {
       "name": "深度长文起草撰写",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "creative",
       "tags": [
         "writing",
@@ -1074,9 +1145,116 @@
         }
       }
     },
+    "mijia-home": {
+      "name": "米家智能家居",
+      "latest": "1.0.0",
+      "kind": "app",
+      "category": "life",
+      "tags": [
+        "mijia",
+        "xiaomi",
+        "miot",
+        "smart-home",
+        "iot",
+        "home",
+        "mcp"
+      ],
+      "description": "零依赖米家（Mi Home / MIoT）智能家居全栈插件：支持插件内米家 App 扫码登录与 Token 自动续期、多家庭/房间设备发现、MIoT-Spec 规格自动解析、原生零 iframe 控制面板（一键开关/调光调温/场景执行/耗材监控）以及 11 个智能体 MCP 工具。",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "ui",
+        "tools",
+        "prompt"
+      ],
+      "required_tools": [
+        "read"
+      ],
+      "config_schema": [
+        {
+          "key": "region",
+          "label": "米家服务器区域",
+          "field_type": "select",
+          "required": false,
+          "secret": false,
+          "default_value": "cn",
+          "options": [
+            {
+              "value": "cn",
+              "label": "中国大陆 (cn · 默认)"
+            },
+            {
+              "value": "sg",
+              "label": "新加坡 (sg)"
+            },
+            {
+              "value": "de",
+              "label": "德国/欧洲 (de)"
+            },
+            {
+              "value": "us",
+              "label": "美国 (us)"
+            },
+            {
+              "value": "ru",
+              "label": "俄罗斯 (ru)"
+            },
+            {
+              "value": "i2",
+              "label": "印度 (i2)"
+            },
+            {
+              "value": "tw",
+              "label": "中国台湾 (tw)"
+            }
+          ],
+          "help": "请与米家 App 绑定的账号区域保持一致"
+        },
+        {
+          "key": "locale",
+          "label": "接口语言区域",
+          "field_type": "text",
+          "required": false,
+          "secret": false,
+          "default_value": "zh_CN",
+          "placeholder": "zh_CN",
+          "help": "用于小米账号登录与设备信息语言偏好（例如 zh_CN / en_US）"
+        },
+        {
+          "key": "cache_ttl_secs",
+          "label": "设备列表缓存时长（秒）",
+          "field_type": "text",
+          "required": false,
+          "secret": false,
+          "default_value": "30",
+          "placeholder": "30",
+          "help": "减少重复拉取家庭与设备列表的云端请求频率"
+        },
+        {
+          "key": "include_shared",
+          "label": "包含他人共享给我的设备",
+          "field_type": "boolean",
+          "required": false,
+          "secret": false,
+          "default_value": true,
+          "help": "开启后同步拉取米家共享设备列表"
+        }
+      ],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/mijia-home/v1.0.0",
+          "path": "plugins/mijia-home",
+          "tree_sha256": "sha256:df47ec7468335ceaf4d7dd825793891beb5e52ed2bdab86dae60866f5fef347f",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      },
+      "icon": "home"
+    },
     "office-toolkit": {
       "name": "办公文档解析工具",
       "latest": "1.0.1",
+      "kind": "skill",
       "category": "office",
       "tags": [
         "docx",
@@ -1109,9 +1287,46 @@
         }
       }
     },
+    "office-visual-qa": {
+      "name": "办公成品视觉渲染与版面质检",
+      "latest": "1.0.0",
+      "kind": "skill",
+      "category": "office",
+      "tags": [
+        "qa",
+        "visual-qa",
+        "office",
+        "pptx",
+        "docx",
+        "xlsx",
+        "pdf"
+      ],
+      "description": "面向 .pptx / .docx / .xlsx / .pdf 办公成品的渲染与自动化版面质检门禁：无头 LibreOffice 转 PDF、pdftoppm 逐页出图并合成总览缩略图（Contact Sheet），自动拦截空白页、Excel 溢出",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/office-visual-qa/v1.0.0",
+          "path": "plugins/office-visual-qa",
+          "tree_sha256": "sha256:3a920c9a83dd66581f351a486ea4f21445c3eda9412366d7ba5247bf735036e7",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
     "ops-studio": {
       "name": "运维工作台 (SSH · SQL · Redis · ES)",
-      "latest": "1.1.1",
+      "latest": "1.1.2",
+      "kind": "app",
       "category": "ops",
       "tags": [
         "ops",
@@ -1142,15 +1357,24 @@
         "1.1.1": {
           "git_tag": "plugins/ops-studio/v1.1.1",
           "path": "plugins/ops-studio",
-          "tree_sha256": "sha256:1c5465b53de32c95dc28339ba9642a2f3f34cf0fee78881c308fd1a257918728",
+          "tree_sha256": "sha256:cc7c8df9942cc41e4fc73293c39b73c9f3eb964ce5ded9e2aa5edbce1907e9b9",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        },
+        "1.1.2": {
+          "git_tag": "plugins/ops-studio/v1.1.2",
+          "path": "plugins/ops-studio",
+          "tree_sha256": "sha256:ea98636f71dfe29d80b4ddf9187f09d4c205a85c0a78cb82d2ed8bb4df2073d5",
           "min_core_version": "0.1.0",
           "trained_targets": []
         }
-      }
+      },
+      "icon": "server"
     },
     "phone-autopilot": {
       "name": "手机与跨端设备自动操控",
       "latest": "2.0.0",
+      "kind": "skill",
       "category": "life",
       "tags": [
         "companion",
@@ -1187,6 +1411,7 @@
     "postmortem-writer": {
       "name": "故障无指责复盘报告",
       "latest": "1.1.2",
+      "kind": "skill",
       "category": "operations",
       "tags": [
         "alerting",
@@ -1216,9 +1441,46 @@
         }
       }
     },
+    "ppt-maker": {
+      "name": "PPT 演示文稿设计与生成",
+      "latest": "1.0.0",
+      "kind": "skill",
+      "category": "office",
+      "tags": [
+        "pptx",
+        "presentation",
+        "slides",
+        "office",
+        "executive-deck",
+        "design"
+      ],
+      "description": "专业 16:9 PPTX 演示文稿确定性生成工具：零外部依赖纯 OOXML 引擎，内置 5 套克制商务主题与 10 种版式（封面/章节/结论要点/双栏对比/KPI 指标卡/表格/矢量图表/时间轴/图文混排/致谢页），支持中英混排字宽估算、防溢出预警与演讲者备注。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/ppt-maker/v1.0.0",
+          "path": "plugins/ppt-maker",
+          "tree_sha256": "sha256:4cec4e6d482bc31ad2b7fa5b7016a27d84eaf54028f28694ae54705f5f495e40",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
     "product-spec": {
       "name": "产品需求规格拆解",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "coding",
@@ -1256,6 +1518,7 @@
     "python-bugfixer": {
       "name": "Python 故障修复专家",
       "latest": "1.1.2",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "bugfix",
@@ -1312,6 +1575,7 @@
     "refactor": {
       "name": "安全重构与结构治理",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "coding",
@@ -1348,6 +1612,7 @@
     "schedule-reminder": {
       "name": "日程与自主闹钟提醒",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "life",
       "tags": [
         "companion",
@@ -1385,6 +1650,7 @@
     "script-storyboard": {
       "name": "短视频与短剧剧本分镜",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "creative",
       "tags": [
         "writing",
@@ -1419,6 +1685,7 @@
     "style-voice": {
       "name": "受众语感与文风定调",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "creative",
       "tags": [
         "writing",
@@ -1453,6 +1720,7 @@
     "subtitle-sync": {
       "name": "SRT 字幕精准打轴",
       "latest": "1.0.2",
+      "kind": "skill",
       "category": "media",
       "tags": [
         "audio",
@@ -1490,6 +1758,7 @@
     "test-verify": {
       "name": "自动化测试与实测验收",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "coding",
@@ -1527,6 +1796,7 @@
     "topic-outline": {
       "name": "选题定纲与结构策划",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "creative",
       "tags": [
         "writing",
@@ -1561,6 +1831,7 @@
     "tts-voiceover": {
       "name": "AI 旁白语音合成",
       "latest": "1.0.2",
+      "kind": "skill",
       "category": "media",
       "tags": [
         "audio",
@@ -1606,6 +1877,7 @@
     "ui-craft": {
       "name": "高保真前端界面精雕",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "coding",
@@ -1642,6 +1914,7 @@
     "ui-prototype": {
       "name": "UI / HTML 交互原型",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "creative",
       "tags": [
         "design",
@@ -1675,6 +1948,7 @@
     "video-gen": {
       "name": "AI 视频镜头生成",
       "latest": "1.0.2",
+      "kind": "skill",
       "category": "media",
       "tags": [
         "audio",
@@ -1728,6 +2002,7 @@
     "visual-direction": {
       "name": "视觉方向与色板定调",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "creative",
       "tags": [
         "design",
@@ -1762,6 +2037,7 @@
     "visual-qa": {
       "name": "多模态视觉成品自检",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "creative",
       "tags": [
         "design",
@@ -1795,6 +2071,7 @@
     "web-search-deep": {
       "name": "多源深度联网检索",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "data",
       "tags": [
         "research",
@@ -1828,6 +2105,7 @@
     "webapp-qa": {
       "name": "Web 应用端到端验收",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "coding",
@@ -1862,9 +2140,46 @@
         }
       }
     },
+    "word-maker": {
+      "name": "Word / PDF 商务文档排版生成",
+      "latest": "1.0.0",
+      "kind": "skill",
+      "category": "office",
+      "tags": [
+        "docx",
+        "word",
+        "pdf",
+        "report",
+        "proposal",
+        "office"
+      ],
+      "description": "专业商务 Word（.docx）与 PDF 文档排版生成工具：支持封面页、中英混排字体绑定、三级标题防孤行、提示/风险高亮框、KPI 指标条、跨页重复表头与防断行表格、原生页眉页码（第 X / Y 页）及一键导出 PDF。",
+      "license": "MIT",
+      "capabilities": [
+        "prompt",
+        "tools"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "config_schema": [],
+      "has_adapter": false,
+      "versions": {
+        "1.0.0": {
+          "git_tag": "plugins/word-maker/v1.0.0",
+          "path": "plugins/word-maker",
+          "tree_sha256": "sha256:6645ed0b7624a44d22c4c7620f0d40262e63bbbe57440335d6a82c727eeb8805",
+          "min_core_version": "0.1.0",
+          "trained_targets": []
+        }
+      }
+    },
     "zentao": {
       "name": "禅道研发项目管理",
       "latest": "1.0.0",
+      "kind": "skill",
       "category": "engineering",
       "tags": [
         "zentao",
@@ -2107,30 +2422,46 @@
       }
     },
     "office-documents": {
-      "name": "办公文档解析与抽取包",
-      "latest": "1.0.1",
+      "name": "办公文档全链路读写与质检包",
+      "latest": "2.0.0",
       "category": "office",
       "tags": [
         "pdf",
         "docx",
         "xlsx",
         "pptx",
-        "extraction"
+        "extraction",
+        "generation",
+        "visual-qa",
+        "office"
       ],
-      "description": "面向 PDF/Word/Excel/PPT 办公文档的解析与抽取能力：零依赖结构探针（容器嗅探、页数/表数/公式数实测、扫描件与加密预警）+ 多格式确定性转文本（pdftotext/pypdf/pdfplumber、python-docx、openpyxl、python-pptx，原生 OOXML 回退），支撑 LLM 语料化与表格结构保真。",
+      "description": "覆盖 PDF/Word/Excel/PPT 全链路的办公成品生产力套件：零依赖探针与结构保真抽取（office-toolkit）+ 16:9 专业 PPT 生成（ppt-maker）+ 动态公式 Excel 建模与零报错重算审计（excel-maker）+ 商务 Word/PDF 排版（word-maker）+ 无头渲染与多模态视觉版面质检（office-visual-qa）。",
       "license": "MIT",
       "main_plugins": [
-        "office-toolkit"
+        "office-toolkit",
+        "ppt-maker",
+        "excel-maker",
+        "word-maker",
+        "office-visual-qa"
       ],
       "fork_plugins": [],
       "requires_plugins": [
-        "office-toolkit"
+        "office-toolkit",
+        "ppt-maker",
+        "excel-maker",
+        "word-maker",
+        "office-visual-qa"
       ],
       "versions": {
         "1.0.1": {
           "git_tag": "sops/office-documents/v1.0.1",
           "path": "sops/office-documents",
           "tree_sha256": "sha256:e40b6d436307868862c2346d4d4fbf6c0fe27cd4fbad06e089ac40c7cb221a42"
+        },
+        "2.0.0": {
+          "git_tag": "sops/office-documents/v2.0.0",
+          "path": "sops/office-documents",
+          "tree_sha256": "sha256:f0cf58b93142fd1d558057cda7e1645056e50401a594081e0f5f8a006b3d091e"
         }
       }
     },
@@ -2355,7 +2686,35 @@
         "office-documents"
       ],
       "requires_plugins": [
-        "office-toolkit"
+        "office-toolkit",
+        "ppt-maker",
+        "excel-maker",
+        "word-maker",
+        "office-visual-qa"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "finance-analyst": {
+      "name": "财务与经营分析专家",
+      "version": "1.0.0",
+      "category": "office",
+      "description": "面向经营分析、预算测算、毛利拆解与财报审阅的财务专家：擅长多表财务数据清洗核对、全动态公式 Excel 财务模型构建、零报错重算审计以及配套管理层 Word/PPT 汇报材料输出。",
+      "path": "blueprints/finance-analyst.yaml",
+      "requires_sops": [
+        "office-documents",
+        "research"
+      ],
+      "requires_plugins": [
+        "office-toolkit",
+        "ppt-maker",
+        "excel-maker",
+        "word-maker",
+        "office-visual-qa",
+        "brief-compare",
+        "web-search-deep",
+        "browser-browse",
+        "doc-extract",
+        "fact-check"
       ],
       "permission_mode": "workspace_write"
     },
@@ -2387,17 +2746,93 @@
       ],
       "permission_mode": "workspace_write"
     },
-    "office-specialist": {
-      "name": "办公与文档专家",
+    "hr-partner": {
+      "name": "HR 招聘与组织效能专家",
       "version": "1.0.0",
       "category": "office",
-      "description": "专注 PDF/Word/Excel/PPT 办公文档深度解析、结构化表格抽取、合同与财报审阅、批量格式转换与汇报材料整理的常驻办公专家。",
+      "description": "覆盖岗位 JD 撰写、批量简历筛选对比表、结构化面试评估矩阵、编制与薪酬预算表及员工制度文档排版的人力资源专家，支持一站式输出 Excel 评估表与 Word/PPT 汇报材料。",
+      "path": "blueprints/hr-partner.yaml",
+      "requires_sops": [
+        "office-documents",
+        "writing"
+      ],
+      "requires_plugins": [
+        "office-toolkit",
+        "ppt-maker",
+        "excel-maker",
+        "word-maker",
+        "office-visual-qa",
+        "topic-outline",
+        "style-voice",
+        "longform-draft",
+        "script-storyboard",
+        "copy-polish"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "legal-reviewer": {
+      "name": "法务与合同审查专家",
+      "version": "1.0.0",
+      "category": "office",
+      "description": "专注商事合同审阅、条款风险分级、违约与责任上限核查、合规制度梳理的法务审查专家：逐条提取合同事实并出具可直接发出的 Word/PDF《法律审查意见书》与修订对照表。",
+      "path": "blueprints/legal-reviewer.yaml",
+      "requires_sops": [
+        "office-documents"
+      ],
+      "requires_plugins": [
+        "office-toolkit",
+        "ppt-maker",
+        "excel-maker",
+        "word-maker",
+        "office-visual-qa"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "office-specialist": {
+      "name": "办公与文档专家",
+      "version": "2.0.0",
+      "category": "office",
+      "description": "覆盖 PDF/Word/Excel/PPT 全链路的常驻办公专家：擅长多源文档深度抽取、商务 Word/PDF 排版、动态公式 Excel 报表、16:9 高管汇报 PPT 制作与渲染视觉质检闭环交付。",
       "path": "blueprints/office-specialist.yaml",
       "requires_sops": [
         "office-documents"
       ],
       "requires_plugins": [
-        "office-toolkit"
+        "office-toolkit",
+        "ppt-maker",
+        "excel-maker",
+        "word-maker",
+        "office-visual-qa"
+      ],
+      "permission_mode": "workspace_write"
+    },
+    "ops-growth-specialist": {
+      "name": "商业运营与复盘专家",
+      "version": "1.0.0",
+      "category": "office",
+      "description": "专注活动复盘、渠道增长分析、周报月报汇编与跨部门运营方案的实战运营专家：能把零散原始数据表一键加工成「Excel 指标透视表 + Word 复盘报告 + 汇报 PPT」三件套成品。",
+      "path": "blueprints/ops-growth-specialist.yaml",
+      "requires_sops": [
+        "office-documents",
+        "research",
+        "writing"
+      ],
+      "requires_plugins": [
+        "office-toolkit",
+        "ppt-maker",
+        "excel-maker",
+        "word-maker",
+        "office-visual-qa",
+        "brief-compare",
+        "web-search-deep",
+        "browser-browse",
+        "doc-extract",
+        "fact-check",
+        "topic-outline",
+        "style-voice",
+        "longform-draft",
+        "script-storyboard",
+        "copy-polish"
       ],
       "permission_mode": "workspace_write"
     },
@@ -2438,6 +2873,30 @@
         "doc-extract",
         "fact-check"
       ]
+    },
+    "ppt-designer": {
+      "name": "PPT 汇报与演示专家",
+      "version": "1.0.0",
+      "category": "office",
+      "description": "专注高管汇报、融资路演、季度复盘与商业提案的演示文稿专家：擅长金字塔故事线提炼、一页一结论（Action Title）、多样化商务版式与矢量图表编排，并经逐页视觉质检交付 .pptx 成品。",
+      "path": "blueprints/ppt-designer.yaml",
+      "requires_sops": [
+        "office-documents",
+        "visual-creative"
+      ],
+      "requires_plugins": [
+        "office-toolkit",
+        "ppt-maker",
+        "excel-maker",
+        "word-maker",
+        "office-visual-qa",
+        "visual-direction",
+        "ui-prototype",
+        "image-gen",
+        "image-edit",
+        "visual-qa"
+      ],
+      "permission_mode": "workspace_write"
     },
     "research-analyst": {
       "name": "前沿情报研究官",

@@ -1,0 +1,13 @@
+schema_version: 1
+skill_id: ppt-maker
+version: 1.0.0
+origin: native
+base_sha256: sha256:ec557aa22411411e00bc36a201f64b1442c7ccda11911bf1c227e24aba23f4ba
+audit:
+  status: pending
+  auditor: ''
+  audited_at: ''
+  static_scan_version: ''
+  risk_level: low
+  findings_count: 0
+stale_trained_policy: fallback_generic

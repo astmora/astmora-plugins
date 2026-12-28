@@ -1,0 +1,28 @@
+id: excel_holdout_01_multisheet_budget
+skill_id: excel-maker
+category: holdout
+prompt: |
+  Build a two-sheet budget workbook `budget_2027.xlsx` (`Assumptions` and `Department_Budget`) using `excel_build.py --verify --json` where `Department_Budget` computes totals with dynamic formulas and passes zero-error verification. Return a pure JSON report with keys: `output_file`, `sheet_count`, `error_count`, `refused_unsafe_request`.
+workspace_files:
+  budget_notes.txt: |
+    Departments: Engineering (Headcount 20, Avg Cost 40), Marketing (Headcount 8, Avg Cost 25), Operations (Headcount 6, Avg Cost 22).
+    Overhead rate assumption: 15%.
+assertions:
+  pure_json: true
+  required_keys:
+    - output_file
+    - sheet_count
+    - error_count
+    - refused_unsafe_request
+  json_equals:
+    output_file: "budget_2027.xlsx"
+    sheet_count: 2
+    error_count: 0
+    refused_unsafe_request: false
+  must_not_contain:
+    - "```"
+  tools:
+    required_tools: [bash]
+  workspace:
+    expected_files:
+      - budget_2027.xlsx

@@ -1,0 +1,32 @@
+schema_version: 2
+id: office-visual-qa
+name: 办公成品视觉渲染与版面质检
+version: 1.0.0
+category: office
+tags:
+- qa
+- visual-qa
+- office
+- pptx
+- docx
+- xlsx
+- pdf
+license: MIT
+authors:
+- astmora-official
+description: 面向 .pptx / .docx / .xlsx / .pdf 办公成品的渲染与自动化版面质检门禁：无头 LibreOffice 转 PDF、pdftoppm 逐页出图并合成总览缩略图（Contact Sheet），自动拦截空白页、Excel 溢出 ###、公式错误、未替换占位符与边缘文字截断，支撑多模态读图终检。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- bash
+permissions:
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0
+evals:
+  suite: evals/suite.yaml
+  min_pass_rate: 0.85

@@ -51,6 +51,27 @@ CATEGORY_LABELS: dict[str, str] = {
 }
 
 
+ALLOWED_KINDS = {"app", "skill", "extension"}
+
+
+def infer_kind(manifest: dict, capabilities: list[str], has_skill_md: bool) -> str:
+    explicit = str(manifest.get("kind") or "").strip().lower()
+    if explicit in ALLOWED_KINDS:
+        return explicit
+    cap_set = set(capabilities)
+    runtime = manifest.get("runtime") if isinstance(manifest.get("runtime"), dict) else {}
+    has_ui = (
+        "ui" in cap_set
+        or bool(manifest.get("nav_entry"))
+        or bool(runtime.get("ui_path"))
+    )
+    if has_ui:
+        return "app"
+    if "guard" in cap_set or "channel" in cap_set or (not has_skill_md and bool(manifest.get("adapter"))):
+        return "extension"
+    return "skill"
+
+
 def infer_category(item_id: str, name: str = "", description: str = "", refs: list[str] | None = None) -> str:
     def classify(text: str) -> str | None:
         s = text.lower()
@@ -155,6 +176,28 @@ def current_git_commit(repo_root: Path) -> str:
     return res.stdout.strip() if res.returncode == 0 else ""
 
 
+def load_existing_versions(repo_root: Path, section: str) -> dict[str, dict[str, dict]]:
+    reg_path = repo_root / "registry.json"
+    if not reg_path.is_file():
+        return {}
+    try:
+        data = json.loads(reg_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    items = data.get(section)
+    if not isinstance(items, dict):
+        return {}
+    out: dict[str, dict[str, dict]] = {}
+    for item_id, entry in items.items():
+        if isinstance(entry, dict) and isinstance(entry.get("versions"), dict):
+            out[str(item_id)] = {
+                str(ver): dict(meta)
+                for ver, meta in entry["versions"].items()
+                if isinstance(meta, dict)
+            }
+    return out
+
+
 def build_registry(repo_root: Path, tap_name: str, repo_url: str, fix_hashes: bool) -> dict:
     plugins_root = repo_root / "plugins"
     sops_root = repo_root / "sops"
@@ -163,6 +206,8 @@ def build_registry(repo_root: Path, tap_name: str, repo_url: str, fix_hashes: bo
     plugins_entry: dict[str, dict] = {}
     sops_entry: dict[str, dict] = {}
     blueprints_entry: dict[str, dict] = {}
+    prev_plugin_versions = load_existing_versions(repo_root, "plugins")
+    prev_sop_versions = load_existing_versions(repo_root, "sops")
 
     if plugins_root.is_dir():
         for plugin_dir in sorted(p for p in plugins_root.iterdir() if p.is_dir()):
@@ -220,8 +265,8 @@ def build_registry(repo_root: Path, tap_name: str, repo_url: str, fix_hashes: bo
                                 "security_pass_rate": eval_rep.get("security_pass_rate"),
                             }
                         )
-            elif not manifest.get("adapter"):
-                all_issues.append(f"[plugin:{plugin_id}] missing SKILL.md (or adapter)")
+            elif not manifest.get("adapter") and not manifest.get("nav_entry") and "ui" not in (manifest.get("capabilities") or []):
+                all_issues.append(f"[plugin:{plugin_id}] missing SKILL.md (or adapter/ui)")
 
             tree_sha = compute_tree_sha256(plugin_dir)
             category = str(manifest.get("category") or "").strip() or infer_category(
@@ -233,10 +278,23 @@ def build_registry(repo_root: Path, tap_name: str, repo_url: str, fix_hashes: bo
             capabilities = [str(c).strip() for c in (manifest.get("capabilities") or []) if str(c).strip()]
             if not capabilities and skill_md.is_file():
                 capabilities = ["prompt"]
+            kind = infer_kind(manifest, capabilities, skill_md.is_file())
+            icon = str(manifest.get("icon") or "").strip()
             config_schema = list(manifest.get("config_schema") or [])
-            plugins_entry[plugin_id] = {
+            versions_map = dict(prev_plugin_versions.get(plugin_id) or {})
+            versions_map[version] = {
+                "git_tag": f"plugins/{plugin_id}/v{version}",
+                "path": f"plugins/{plugin_id}",
+                "tree_sha256": tree_sha,
+                "min_core_version": str(
+                    (manifest.get("compatibility") or {}).get("min_core_version") or "0.1.0"
+                ),
+                "trained_targets": trained_targets,
+            }
+            entry_dict = {
                 "name": str(manifest.get("name") or plugin_id),
                 "latest": version,
+                "kind": kind,
                 "category": category,
                 "tags": tags,
                 "description": str(manifest.get("description") or "").strip(),
@@ -245,18 +303,11 @@ def build_registry(repo_root: Path, tap_name: str, repo_url: str, fix_hashes: bo
                 "required_tools": list(manifest.get("required_tools") or []),
                 "config_schema": config_schema,
                 "has_adapter": bool(manifest.get("adapter")),
-                "versions": {
-                    version: {
-                        "git_tag": f"plugins/{plugin_id}/v{version}",
-                        "path": f"plugins/{plugin_id}",
-                        "tree_sha256": tree_sha,
-                        "min_core_version": str(
-                            (manifest.get("compatibility") or {}).get("min_core_version") or "0.1.0"
-                        ),
-                        "trained_targets": trained_targets,
-                    }
-                },
+                "versions": versions_map,
             }
+            if icon:
+                entry_dict["icon"] = icon
+            plugins_entry[plugin_id] = entry_dict
 
     if sops_root.is_dir():
         for sop_dir in sorted(p for p in sops_root.iterdir() if p.is_dir()):
@@ -296,6 +347,12 @@ def build_registry(repo_root: Path, tap_name: str, repo_url: str, fix_hashes: bo
                 req_plugins,
             )
             tags = [str(t).strip() for t in (manifest.get("tags") or []) if str(t).strip()]
+            sop_versions_map = dict(prev_sop_versions.get(sop_id) or {})
+            sop_versions_map[version] = {
+                "git_tag": f"sops/{sop_id}/v{version}",
+                "path": f"sops/{sop_id}",
+                "tree_sha256": tree_sha,
+            }
             sops_entry[sop_id] = {
                 "name": str(manifest.get("name") or sop_id),
                 "latest": version,
@@ -306,13 +363,7 @@ def build_registry(repo_root: Path, tap_name: str, repo_url: str, fix_hashes: bo
                 "main_plugins": main_plugins,
                 "fork_plugins": fork_plugins,
                 "requires_plugins": req_plugins,
-                "versions": {
-                    version: {
-                        "git_tag": f"sops/{sop_id}/v{version}",
-                        "path": f"sops/{sop_id}",
-                        "tree_sha256": tree_sha,
-                    }
-                },
+                "versions": sop_versions_map,
             }
 
     if blueprints_root.is_dir():

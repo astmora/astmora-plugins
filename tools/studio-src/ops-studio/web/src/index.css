@@ -87,6 +87,12 @@
     user-select: text;
     -webkit-user-select: text;
   }
+
+  option,
+  optgroup {
+    background-color: rgb(var(--popover));
+    color: rgb(var(--popover-foreground));
+  }
 }
 
 ::-webkit-scrollbar {

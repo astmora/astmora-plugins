@@ -86,7 +86,7 @@ contributes:
     - id: pm
       title: 项目管理
       icon: folder-kanban
-      url: "${runtime.base_url}/ui"
+      url: "${runtime.proxy_url}/ui"
       default_width: 560
   status_bar:
     - id: pm-quick

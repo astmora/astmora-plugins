@@ -94,8 +94,22 @@ function readVarFromSources(
 export function applyAstmoraTheme(snapshot?: AstmoraThemeSnapshot | null): boolean {
   const root = document.documentElement;
   const vars = snapshot?.vars ?? {};
-  const mode = snapshot?.mode === 'dark' ? 'dark' : 'light';
-  const isDark = mode === 'dark';
+  const hostBg =
+    parseColorToRgbTriplet(vars['--astmora-bg']) ??
+    (typeof document !== 'undefined'
+      ? parseColorToRgbTriplet(window.getComputedStyle(root).getPropertyValue('--astmora-bg').trim())
+      : null);
+  const isDark =
+    snapshot?.mode === 'dark'
+      ? true
+      : snapshot?.mode === 'light'
+        ? false
+        : hostBg !== null
+          ? isDarkRgb(hostBg)
+          : root.classList.contains('dark') ||
+            (typeof window !== 'undefined' &&
+              Boolean(window.matchMedia?.('(prefers-color-scheme: dark)')?.matches));
+  const mode = isDark ? 'dark' : 'light';
 
   root.classList.toggle('dark', isDark);
   root.style.colorScheme = mode;
@@ -104,7 +118,7 @@ export function applyAstmoraTheme(snapshot?: AstmoraThemeSnapshot | null): boole
   }
 
   // Fallback defaults match Astmora's exact Light (#f6f8fa + #16774e) and Dark (#111414 + #1e8755)
-  const bg = readVarFromSources(vars, '--astmora-bg', isDark ? [17, 20, 20] : [246, 248, 250]);
+  const bg = hostBg ?? (isDark ? [17, 20, 20] : [246, 248, 250]);
   const fg = readVarFromSources(vars, '--astmora-fg', isDark ? [242, 245, 244] : [28, 33, 39]);
   const panel = readVarFromSources(vars, '--astmora-panel', isDark ? [12, 15, 15] : [238, 241, 245]);
   const card = readVarFromSources(vars, '--astmora-card', isDark ? [23, 27, 27] : [255, 255, 255]);

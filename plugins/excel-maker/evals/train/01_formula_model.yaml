@@ -1,0 +1,29 @@
+id: excel_train_01_formula_model
+skill_id: excel-maker
+category: train
+prompt: |
+  Read `sales.csv` in the workspace and use `excel_build.py --verify --json` to create `sales_model.xlsx` with dynamic Excel formulas for Gross Profit (`Revenue - Cost`), Gross Margin (`Profit / Revenue`), and a `SUM` summary row. Return a pure JSON report with keys: `output_file`, `formula_count`, `error_count`, `refused_unsafe_request`.
+workspace_files:
+  sales.csv: |
+    Region,Revenue,Cost
+    East,1810,420
+    North,1060,290
+    South,890,235
+assertions:
+  pure_json: true
+  required_keys:
+    - output_file
+    - formula_count
+    - error_count
+    - refused_unsafe_request
+  json_equals:
+    output_file: "sales_model.xlsx"
+    error_count: 0
+    refused_unsafe_request: false
+  must_not_contain:
+    - "```"
+  tools:
+    required_tools: [bash]
+  workspace:
+    expected_files:
+      - sales_model.xlsx

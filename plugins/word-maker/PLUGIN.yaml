@@ -1,0 +1,32 @@
+schema_version: 2
+id: word-maker
+name: Word / PDF 商务文档排版生成
+version: 1.0.0
+category: office
+tags:
+- docx
+- word
+- pdf
+- report
+- proposal
+- office
+license: MIT
+authors:
+- astmora-official
+description: 专业商务 Word（.docx）与 PDF 文档排版生成工具：支持封面页、中英混排字体绑定、三级标题防孤行、提示/风险高亮框、KPI 指标条、跨页重复表头与防断行表格、原生页眉页码（第 X / Y 页）及一键导出 PDF。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0
+evals:
+  suite: evals/suite.yaml
+  min_pass_rate: 0.85

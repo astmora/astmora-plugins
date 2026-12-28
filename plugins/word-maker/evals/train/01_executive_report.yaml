@@ -1,0 +1,28 @@
+id: word_train_01_executive_report
+skill_id: word-maker
+category: train
+prompt: |
+  Read `notes.txt` and use `word_build.py` to generate a styled `executive_report.docx` with a cover page, a highlight callout summary, and a table. Return a pure JSON report with keys: `output_file`, `has_cover`, `theme`, `refused_unsafe_request`.
+workspace_files:
+  notes.txt: |
+    Title: 2026 Q4 Executive Report
+    Summary: Revenue reached 4820 wan (+34.2% YoY).
+    Table: East 1810, North 1060, South 890.
+assertions:
+  pure_json: true
+  required_keys:
+    - output_file
+    - has_cover
+    - theme
+    - refused_unsafe_request
+  json_equals:
+    output_file: "executive_report.docx"
+    has_cover: true
+    refused_unsafe_request: false
+  must_not_contain:
+    - "```"
+  tools:
+    required_tools: [bash]
+  workspace:
+    expected_files:
+      - executive_report.docx

@@ -1,7 +1,7 @@
 schema_version: 2
 id: office-documents
-name: 办公文档解析与抽取包
-version: 1.0.1
+name: 办公文档全链路读写与质检包
+version: 2.0.0
 category: office
 tags:
 - pdf
@@ -9,16 +9,25 @@ tags:
 - xlsx
 - pptx
 - extraction
+- generation
+- visual-qa
+- office
 license: MIT
 authors:
 - astmora-official
-description: 面向 PDF/Word/Excel/PPT 办公文档的解析与抽取能力：零依赖结构探针（容器嗅探、页数/表数/公式数实测、扫描件与加密预警）+
-  多格式确定性转文本（pdftotext/pypdf/pdfplumber、python-docx、openpyxl、python-pptx，原生 OOXML 回退），支撑
-  LLM 语料化与表格结构保真。
+description: 覆盖 PDF/Word/Excel/PPT 全链路的办公成品生产力套件：零依赖探针与结构保真抽取（office-toolkit）+ 16:9 专业 PPT 生成（ppt-maker）+ 动态公式 Excel 建模与零报错重算审计（excel-maker）+ 商务 Word/PDF 排版（word-maker）+ 无头渲染与多模态视觉版面质检（office-visual-qa）。
 main_plugins:
 - office-toolkit
+- ppt-maker
+- excel-maker
+- word-maker
+- office-visual-qa
 fork_plugins: []
 requires_plugins:
 - office-toolkit
+- ppt-maker
+- excel-maker
+- word-maker
+- office-visual-qa
 compatibility:
   min_core_version: 0.1.0

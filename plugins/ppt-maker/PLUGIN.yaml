@@ -1,0 +1,32 @@
+schema_version: 2
+id: ppt-maker
+name: PPT 演示文稿设计与生成
+version: 1.0.0
+category: office
+tags:
+- pptx
+- presentation
+- slides
+- office
+- executive-deck
+- design
+license: MIT
+authors:
+- astmora-official
+description: 专业 16:9 PPTX 演示文稿确定性生成工具：零外部依赖纯 OOXML 引擎，内置 5 套克制商务主题与 10 种版式（封面/章节/结论要点/双栏对比/KPI 指标卡/表格/矢量图表/时间轴/图文混排/致谢页），支持中英混排字宽估算、防溢出预警与演讲者备注。
+capabilities:
+- prompt
+- tools
+required_tools:
+- read
+- write
+- bash
+permissions:
+  filesystem_write: workspace_only
+  exec_scripts: true
+config_schema: []
+compatibility:
+  min_core_version: 0.1.0
+evals:
+  suite: evals/suite.yaml
+  min_pass_rate: 0.85
